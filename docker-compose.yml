@@ -1,0 +1,24 @@
+# RevOps360 Infrastructure Configuration (Day 1 Skeleton)
+# Database service ready for Day 2 PostgreSQL initialization.
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: revops360_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-revops360}
+      POSTGRES_USER: ${POSTGRES_USER:-revops_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME_STRONG_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - revops360_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-revops_user} -d ${POSTGRES_DB:-revops360}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  revops360_pgdata:
