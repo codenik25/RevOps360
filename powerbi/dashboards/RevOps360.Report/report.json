@@ -1,0 +1,468 @@
+{
+  "id": 0,
+  "config": "{\"version\": \"5.55\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU10\", \"version\": \"5.55\", \"type\": 2}}}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "name": "Page1ExecutiveOverview",
+      "displayName": "Executive Overview",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 12,
+          "z": 0,
+          "width": 1240,
+          "height": 40,
+          "config": "{\"name\": \"p1_header\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 12, \"z\": 0, \"width\": 1240, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"RevOps360 \\u2014 Executive Overview (Synthetic RavenStack Dataset, 2023-01 to 2024-12)\"}]}]}}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 64,
+          "z": 0,
+          "width": 195,
+          "height": 100,
+          "config": "{\"name\": \"p1_mrr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 64, \"z\": 0, \"width\": 195, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSubscriptionMonthly.MRR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"MRR\"}, \"Name\": \"FactSubscriptionMonthly.MRR\"}]}}}"
+        },
+        {
+          "x": 225,
+          "y": 64,
+          "z": 0,
+          "width": 195,
+          "height": 100,
+          "config": "{\"name\": \"p1_arr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 225, \"y\": 64, \"z\": 0, \"width\": 195, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSubscriptionMonthly.ARR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"ARR\"}, \"Name\": \"FactSubscriptionMonthly.ARR\"}]}}}"
+        },
+        {
+          "x": 430,
+          "y": 64,
+          "z": 0,
+          "width": 195,
+          "height": 100,
+          "config": "{\"name\": \"p1_growth\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 64, \"z\": 0, \"width\": 195, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSubscriptionMonthly.MoM MRR Growth %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"MoM MRR Growth %\"}, \"Name\": \"FactSubscriptionMonthly.MoM MRR Growth %\"}]}}}"
+        },
+        {
+          "x": 635,
+          "y": 64,
+          "z": 0,
+          "width": 195,
+          "height": 100,
+          "config": "{\"name\": \"p1_nrr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 635, \"y\": 64, \"z\": 0, \"width\": 195, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"VwAccountMonthlyMRR.NRR %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"NRR %\"}, \"Name\": \"VwAccountMonthlyMRR.NRR %\"}]}}}"
+        },
+        {
+          "x": 840,
+          "y": 64,
+          "z": 0,
+          "width": 195,
+          "height": 100,
+          "config": "{\"name\": \"p1_grr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 840, \"y\": 64, \"z\": 0, \"width\": 195, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"VwAccountMonthlyMRR.GRR %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"GRR %\"}, \"Name\": \"VwAccountMonthlyMRR.GRR %\"}]}}}"
+        },
+        {
+          "x": 1045,
+          "y": 64,
+          "z": 0,
+          "width": 215,
+          "height": 100,
+          "config": "{\"name\": \"p1_accts\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1045, \"y\": 64, \"z\": 0, \"width\": 215, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"VwAccountMonthlyMRR.Active Paying Customers\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Active Paying Customers\"}, \"Name\": \"VwAccountMonthlyMRR.Active Paying Customers\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 180,
+          "z": 0,
+          "width": 610,
+          "height": 250,
+          "config": "{\"name\": \"p1_rev_trend\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 180, \"z\": 0, \"width\": 610, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimDate.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactSubscriptionMonthly.MRR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_month\"}, \"Name\": \"DimDate.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"MRR\"}, \"Name\": \"FactSubscriptionMonthly.MRR\"}]}}}"
+        },
+        {
+          "x": 650,
+          "y": 180,
+          "z": 0,
+          "width": 610,
+          "height": 250,
+          "config": "{\"name\": \"p1_rev_plan\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 180, \"z\": 0, \"width\": 610, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimPlan.plan_tier\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactSubscriptionMonthly.Revenue by Plan\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimPlan\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"plan_tier\"}, \"Name\": \"DimPlan.plan_tier\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Revenue by Plan\"}, \"Name\": \"FactSubscriptionMonthly.Revenue by Plan\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 445,
+          "z": 0,
+          "width": 610,
+          "height": 255,
+          "config": "{\"name\": \"p1_rev_reg\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 445, \"z\": 0, \"width\": 610, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimCustomer.country\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactSubscriptionMonthly.Revenue by Region\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimCustomer\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"country\"}, \"Name\": \"DimCustomer.country\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Revenue by Region\"}, \"Name\": \"FactSubscriptionMonthly.Revenue by Region\"}]}}}"
+        },
+        {
+          "x": 650,
+          "y": 445,
+          "z": 0,
+          "width": 610,
+          "height": 255,
+          "config": "{\"name\": \"p1_mrr_mov\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 445, \"z\": 0, \"width\": 610, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimDate.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"VwAccountMonthlyMRR.New MRR\"}, {\"queryRef\": \"VwAccountMonthlyMRR.Expansion MRR\"}, {\"queryRef\": \"VwAccountMonthlyMRR.Contraction MRR\"}, {\"queryRef\": \"VwAccountMonthlyMRR.Churned MRR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_month\"}, \"Name\": \"DimDate.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"New MRR\"}, \"Name\": \"VwAccountMonthlyMRR.New MRR\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Expansion MRR\"}, \"Name\": \"VwAccountMonthlyMRR.Expansion MRR\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Contraction MRR\"}, \"Name\": \"VwAccountMonthlyMRR.Contraction MRR\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Churned MRR\"}, \"Name\": \"VwAccountMonthlyMRR.Churned MRR\"}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "Page2RevenueIntelligence",
+      "displayName": "Revenue Intelligence",
+      "ordinal": 1,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 12,
+          "z": 0,
+          "width": 1240,
+          "height": 40,
+          "config": "{\"name\": \"p2_header\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 12, \"z\": 0, \"width\": 1240, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"RevOps360 \\u2014 Revenue Intelligence (Recurring MRR/ARR Only; Invoiced Cash Revenue Pending SRC-006)\"}]}]}}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p2_new\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"VwAccountMonthlyMRR.New MRR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"New MRR\"}, \"Name\": \"VwAccountMonthlyMRR.New MRR\"}]}}}"
+        },
+        {
+          "x": 270,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p2_exp\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"VwAccountMonthlyMRR.Expansion MRR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Expansion MRR\"}, \"Name\": \"VwAccountMonthlyMRR.Expansion MRR\"}]}}}"
+        },
+        {
+          "x": 520,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p2_con\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"VwAccountMonthlyMRR.Contraction MRR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Contraction MRR\"}, \"Name\": \"VwAccountMonthlyMRR.Contraction MRR\"}]}}}"
+        },
+        {
+          "x": 770,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p2_chu\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"VwAccountMonthlyMRR.Churned MRR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Churned MRR\"}, \"Name\": \"VwAccountMonthlyMRR.Churned MRR\"}]}}}"
+        },
+        {
+          "x": 1020,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p2_arpc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"VwAccountMonthlyMRR.ARPC\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"ARPC\"}, \"Name\": \"VwAccountMonthlyMRR.ARPC\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 175,
+          "z": 0,
+          "width": 610,
+          "height": 255,
+          "config": "{\"name\": \"p2_mrr_arr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 175, \"z\": 0, \"width\": 610, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimDate.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactSubscriptionMonthly.MRR\"}, {\"queryRef\": \"FactSubscriptionMonthly.ARR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_month\"}, \"Name\": \"DimDate.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"MRR\"}, \"Name\": \"FactSubscriptionMonthly.MRR\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"ARR\"}, \"Name\": \"FactSubscriptionMonthly.ARR\"}]}}}"
+        },
+        {
+          "x": 650,
+          "y": 175,
+          "z": 0,
+          "width": 610,
+          "height": 255,
+          "config": "{\"name\": \"p2_wf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 175, \"z\": 0, \"width\": 610, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"waterfallChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimDate.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"VwAccountMonthlyMRR.Net New MRR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_month\"}, \"Name\": \"DimDate.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Net New MRR\"}, \"Name\": \"VwAccountMonthlyMRR.Net New MRR\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 445,
+          "z": 0,
+          "width": 400,
+          "height": 255,
+          "config": "{\"name\": \"p2_plan_bf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 445, \"z\": 0, \"width\": 400, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimPlan.plan_tier\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactSubscriptionMonthly.Revenue by Plan\"}], \"Series\": [{\"queryRef\": \"DimPlan.billing_frequency\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimPlan\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"plan_tier\"}, \"Name\": \"DimPlan.plan_tier\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"billing_frequency\"}, \"Name\": \"DimPlan.billing_frequency\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Revenue by Plan\"}, \"Name\": \"FactSubscriptionMonthly.Revenue by Plan\"}]}}}"
+        },
+        {
+          "x": 435,
+          "y": 445,
+          "z": 0,
+          "width": 400,
+          "height": 255,
+          "config": "{\"name\": \"p2_region\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 435, \"y\": 445, \"z\": 0, \"width\": 400, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimCustomer.country\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactSubscriptionMonthly.Revenue by Region\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimCustomer\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"country\"}, \"Name\": \"DimCustomer.country\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Revenue by Region\"}, \"Name\": \"FactSubscriptionMonthly.Revenue by Region\"}]}}}"
+        },
+        {
+          "x": 850,
+          "y": 445,
+          "z": 0,
+          "width": 410,
+          "height": 255,
+          "config": "{\"name\": \"p2_growth_cmp\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 850, \"y\": 445, \"z\": 0, \"width\": 410, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimDate.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"VwAccountMonthlyMRR.Net New MRR\"}, {\"queryRef\": \"FactSubscriptionMonthly.MoM MRR Growth %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}, {\"Name\": \"m1\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_month\"}, \"Name\": \"DimDate.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Net New MRR\"}, \"Name\": \"VwAccountMonthlyMRR.Net New MRR\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m1\"}}, \"Property\": \"MoM MRR Growth %\"}, \"Name\": \"FactSubscriptionMonthly.MoM MRR Growth %\"}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "Page3CustomerIntelligence",
+      "displayName": "Customer Intelligence",
+      "ordinal": 2,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 12,
+          "z": 0,
+          "width": 1240,
+          "height": 40,
+          "config": "{\"name\": \"p3_header\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 12, \"z\": 0, \"width\": 1240, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"RevOps360 \\u2014 Customer Intelligence (Logo Churn vs. Subscription Churn Separated; Gross Margin % TBD)\"}]}]}}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p3_active\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"VwAccountMonthlyMRR.Active Paying Customers\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Active Paying Customers\"}, \"Name\": \"VwAccountMonthlyMRR.Active Paying Customers\"}]}}}"
+        },
+        {
+          "x": 270,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p3_new\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"VwAccountMonthlyMRR.New Customers\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"New Customers\"}, \"Name\": \"VwAccountMonthlyMRR.New Customers\"}]}}}"
+        },
+        {
+          "x": 520,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p3_ret\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"VwAccountMonthlyMRR.Customer Retention %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Customer Retention %\"}, \"Name\": \"VwAccountMonthlyMRR.Customer Retention %\"}]}}}"
+        },
+        {
+          "x": 770,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p3_lchurn\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"VwAccountMonthlyMRR.Account Logo Churn %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Account Logo Churn %\"}, \"Name\": \"VwAccountMonthlyMRR.Account Logo Churn %\"}]}}}"
+        },
+        {
+          "x": 1020,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p3_schurn\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSubscriptionMonthly.Subscription Churn %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Subscription Churn %\"}, \"Name\": \"FactSubscriptionMonthly.Subscription Churn %\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 175,
+          "z": 0,
+          "width": 610,
+          "height": 255,
+          "config": "{\"name\": \"p3_acq\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 175, \"z\": 0, \"width\": 610, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimDate.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"DimCustomer.Customer Acquisition Trend\"}, {\"queryRef\": \"VwAccountMonthlyMRR.New Customers\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"DimCustomer\", \"Type\": 0}, {\"Name\": \"m1\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_month\"}, \"Name\": \"DimDate.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Customer Acquisition Trend\"}, \"Name\": \"DimCustomer.Customer Acquisition Trend\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m1\"}}, \"Property\": \"New Customers\"}, \"Name\": \"VwAccountMonthlyMRR.New Customers\"}]}}}"
+        },
+        {
+          "x": 650,
+          "y": 175,
+          "z": 0,
+          "width": 610,
+          "height": 255,
+          "config": "{\"name\": \"p3_churn_cmp\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 175, \"z\": 0, \"width\": 610, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimDate.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"VwAccountMonthlyMRR.Customer Retention %\"}, {\"queryRef\": \"VwAccountMonthlyMRR.Account Logo Churn %\"}, {\"queryRef\": \"FactSubscriptionMonthly.Subscription Churn %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}, {\"Name\": \"m2\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_month\"}, \"Name\": \"DimDate.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Customer Retention %\"}, \"Name\": \"VwAccountMonthlyMRR.Customer Retention %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Account Logo Churn %\"}, \"Name\": \"VwAccountMonthlyMRR.Account Logo Churn %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m2\"}}, \"Property\": \"Subscription Churn %\"}, \"Name\": \"FactSubscriptionMonthly.Subscription Churn %\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 445,
+          "z": 0,
+          "width": 400,
+          "height": 255,
+          "config": "{\"name\": \"p3_seg\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 445, \"z\": 0, \"width\": 400, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimCustomer.industry\", \"active\": true}], \"Y\": [{\"queryRef\": \"VwAccountMonthlyMRR.Active Paying Customers\"}, {\"queryRef\": \"FactSubscriptionMonthly.MRR\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimCustomer\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"VwAccountMonthlyMRR\", \"Type\": 0}, {\"Name\": \"m1\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"industry\"}, \"Name\": \"DimCustomer.industry\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Active Paying Customers\"}, \"Name\": \"VwAccountMonthlyMRR.Active Paying Customers\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m1\"}}, \"Property\": \"MRR\"}, \"Name\": \"FactSubscriptionMonthly.MRR\"}]}}}"
+        },
+        {
+          "x": 435,
+          "y": 445,
+          "z": 0,
+          "width": 420,
+          "height": 255,
+          "config": "{\"name\": \"p3_cohort\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 435, \"y\": 445, \"z\": 0, \"width\": 420, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"matrix\", \"projections\": {\"Category\": [{\"queryRef\": \"VwCohortRetentionMatrix.cohort_year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"VwCohortRetentionMatrix.Cohort Net Dollar Retention %\"}], \"Series\": [{\"queryRef\": \"VwCohortRetentionMatrix.months_since_first_paid\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"VwCohortRetentionMatrix\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"cohort_year_month\"}, \"Name\": \"VwCohortRetentionMatrix.cohort_year_month\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"months_since_first_paid\"}, \"Name\": \"VwCohortRetentionMatrix.months_since_first_paid\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Cohort Net Dollar Retention %\"}, \"Name\": \"VwCohortRetentionMatrix.Cohort Net Dollar Retention %\"}]}}}"
+        },
+        {
+          "x": 870,
+          "y": 445,
+          "z": 0,
+          "width": 390,
+          "height": 255,
+          "config": "{\"name\": \"p3_clv\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 870, \"y\": 445, \"z\": 0, \"width\": 390, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Category\": [{\"queryRef\": \"VwCustomerLifetimeValue.segment_value\", \"active\": true}], \"Y\": [{\"queryRef\": \"VwCustomerLifetimeValue.Gross Revenue CLV (Segment Table)\"}, {\"queryRef\": \"VwCustomerLifetimeValue.Sub-Churn Implied Gross Revenue CLV\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"VwCustomerLifetimeValue\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"segment_value\"}, \"Name\": \"VwCustomerLifetimeValue.segment_value\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Gross Revenue CLV (Segment Table)\"}, \"Name\": \"VwCustomerLifetimeValue.Gross Revenue CLV (Segment Table)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Sub-Churn Implied Gross Revenue CLV\"}, \"Name\": \"VwCustomerLifetimeValue.Sub-Churn Implied Gross Revenue CLV\"}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "Page4ProductSupport",
+      "displayName": "Product & Support Intelligence",
+      "ordinal": 3,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 12,
+          "z": 0,
+          "width": 1240,
+          "height": 40,
+          "config": "{\"name\": \"p4_header\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 12, \"z\": 0, \"width\": 1240, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"RevOps360 \\u2014 Product & Support Intelligence (DQ-002 & DQ-005 Caveats Apply; See Page 5)\"}]}]}}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p4_tkt\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSupportTicket.Support Ticket Volume\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactSupportTicket\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Support Ticket Volume\"}, \"Name\": \"FactSupportTicket.Support Ticket Volume\"}]}}}"
+        },
+        {
+          "x": 270,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p4_res\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSupportTicket.Average Resolution Time\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactSupportTicket\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Average Resolution Time\"}, \"Name\": \"FactSupportTicket.Average Resolution Time\"}]}}}"
+        },
+        {
+          "x": 520,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p4_csat\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSupportTicket.Average Satisfaction Score\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactSupportTicket\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Average Satisfaction Score\"}, \"Name\": \"FactSupportTicket.Average Satisfaction Score\"}]}}}"
+        },
+        {
+          "x": 770,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p4_csat_cov\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSupportTicket.CSAT Response Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactSupportTicket\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"CSAT Response Rate %\"}, \"Name\": \"FactSupportTicket.CSAT Response Rate %\"}]}}}"
+        },
+        {
+          "x": 1020,
+          "y": 64,
+          "z": 0,
+          "width": 240,
+          "height": 95,
+          "config": "{\"name\": \"p4_usage\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 64, \"z\": 0, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactFeatureUsageDaily.Feature Usage Volume\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactFeatureUsageDaily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Feature Usage Volume\"}, \"Name\": \"FactFeatureUsageDaily.Feature Usage Volume\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 175,
+          "z": 0,
+          "width": 610,
+          "height": 255,
+          "config": "{\"name\": \"p4_usage_trend\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 175, \"z\": 0, \"width\": 610, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimDate.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactFeatureUsageDaily.Feature Usage Volume\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"FactFeatureUsageDaily\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_month\"}, \"Name\": \"DimDate.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Feature Usage Volume\"}, \"Name\": \"FactFeatureUsageDaily.Feature Usage Volume\"}]}}}"
+        },
+        {
+          "x": 650,
+          "y": 175,
+          "z": 0,
+          "width": 610,
+          "height": 255,
+          "config": "{\"name\": \"p4_feat_adopt\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 175, \"z\": 0, \"width\": 610, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactFeatureUsageDaily.feature_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactFeatureUsageDaily.Feature Usage Volume\"}, {\"queryRef\": \"FactFeatureUsageDaily.Feature Error Rate per 100 Uses\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"FactFeatureUsageDaily\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"feature_name\"}, \"Name\": \"FactFeatureUsageDaily.feature_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Feature Usage Volume\"}, \"Name\": \"FactFeatureUsageDaily.Feature Usage Volume\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Feature Error Rate per 100 Uses\"}, \"Name\": \"FactFeatureUsageDaily.Feature Error Rate per 100 Uses\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 445,
+          "z": 0,
+          "width": 400,
+          "height": 255,
+          "config": "{\"name\": \"p4_tkt_trend\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 445, \"z\": 0, \"width\": 400, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimDate.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactSupportTicket.Support Ticket Volume\"}], \"Series\": [{\"queryRef\": \"FactSupportTicket.priority\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"s\", \"Entity\": \"FactSupportTicket\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_month\"}, \"Name\": \"DimDate.year_month\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"priority\"}, \"Name\": \"FactSupportTicket.priority\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Support Ticket Volume\"}, \"Name\": \"FactSupportTicket.Support Ticket Volume\"}]}}}"
+        },
+        {
+          "x": 435,
+          "y": 445,
+          "z": 0,
+          "width": 400,
+          "height": 255,
+          "config": "{\"name\": \"p4_res_pri\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 435, \"y\": 445, \"z\": 0, \"width\": 400, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactSupportTicket.priority\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactSupportTicket.Average Resolution Time\"}, {\"queryRef\": \"FactSupportTicket.Average Satisfaction Score\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"FactSupportTicket\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"priority\"}, \"Name\": \"FactSupportTicket.priority\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Average Resolution Time\"}, \"Name\": \"FactSupportTicket.Average Resolution Time\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Average Satisfaction Score\"}, \"Name\": \"FactSupportTicket.Average Satisfaction Score\"}]}}}"
+        },
+        {
+          "x": 850,
+          "y": 445,
+          "z": 0,
+          "width": 410,
+          "height": 255,
+          "config": "{\"name\": \"p4_health360\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 850, \"y\": 445, \"z\": 0, \"width\": 410, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Category\": [{\"queryRef\": \"DimCustomer.account_id\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactSubscriptionMonthly.MRR\"}, {\"queryRef\": \"FactSupportTicket.Support Ticket Volume\"}, {\"queryRef\": \"FactFeatureUsageDaily.Feature Usage Volume\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"DimCustomer\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}, {\"Name\": \"m1\", \"Entity\": \"FactSupportTicket\", \"Type\": 0}, {\"Name\": \"m2\", \"Entity\": \"FactFeatureUsageDaily\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"account_id\"}, \"Name\": \"DimCustomer.account_id\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"MRR\"}, \"Name\": \"FactSubscriptionMonthly.MRR\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m1\"}}, \"Property\": \"Support Ticket Volume\"}, \"Name\": \"FactSupportTicket.Support Ticket Volume\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m2\"}}, \"Property\": \"Feature Usage Volume\"}, \"Name\": \"FactFeatureUsageDaily.Feature Usage Volume\"}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "Page5DataQualityLimitations",
+      "displayName": "Data Quality & Limitations",
+      "ordinal": 4,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 12,
+          "z": 0,
+          "width": 1240,
+          "height": 75,
+          "config": "{\"name\": \"p5_banner\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 12, \"z\": 0, \"width\": 1240, \"height\": 75}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"SYNTHETIC DATA DISCLAIMER & KNOWN LIMITATIONS: Dataset is the synthetic RavenStack SaaS corpus (2023-01 to 2024-12). Pending sources (SRC-006 Invoices, SRC-008 Marketing Campaigns, SRC-009 Sales Opportunities) are NOT loaded; CAC, Campaign ROI, Sales Conversion, Win Rate, and Invoiced Revenue are intentionally excluded. Gross Margin % is TBD (100% Gross Revenue CLV).\"}]}]}}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 105,
+          "z": 0,
+          "width": 240,
+          "height": 110,
+          "config": "{\"name\": \"p5_dq003\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 105, \"z\": 0, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"DimCustomer.DQ Conflicting Churn Accounts\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"DimCustomer\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"DQ Conflicting Churn Accounts\"}, \"Name\": \"DimCustomer.DQ Conflicting Churn Accounts\"}]}}}"
+        },
+        {
+          "x": 270,
+          "y": 105,
+          "z": 0,
+          "width": 240,
+          "height": 110,
+          "config": "{\"name\": \"p5_dq002\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 105, \"z\": 0, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactFeatureUsageDaily.DQ Out-of-Window Usage Events\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactFeatureUsageDaily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"DQ Out-of-Window Usage Events\"}, \"Name\": \"FactFeatureUsageDaily.DQ Out-of-Window Usage Events\"}]}}}"
+        },
+        {
+          "x": 520,
+          "y": 105,
+          "z": 0,
+          "width": 240,
+          "height": 110,
+          "config": "{\"name\": \"p5_dq001\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 105, \"z\": 0, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactFeatureUsageDaily.DQ Duplicate Usage ID Rows\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactFeatureUsageDaily\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"DQ Duplicate Usage ID Rows\"}, \"Name\": \"FactFeatureUsageDaily.DQ Duplicate Usage ID Rows\"}]}}}"
+        },
+        {
+          "x": 770,
+          "y": 105,
+          "z": 0,
+          "width": 240,
+          "height": 110,
+          "config": "{\"name\": \"p5_dq005\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 105, \"z\": 0, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSupportTicket.DQ Null CSAT Tickets\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactSupportTicket\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"DQ Null CSAT Tickets\"}, \"Name\": \"FactSupportTicket.DQ Null CSAT Tickets\"}]}}}"
+        },
+        {
+          "x": 1020,
+          "y": 105,
+          "z": 0,
+          "width": 240,
+          "height": 110,
+          "config": "{\"name\": \"p5_tkt_pre\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 105, \"z\": 0, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSupportTicket.DQ Tickets Before Account Signup\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactSupportTicket\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"DQ Tickets Before Account Signup\"}, \"Name\": \"FactSupportTicket.DQ Tickets Before Account Signup\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 230,
+          "z": 0,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"p5_dq004\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 230, \"z\": 0, \"width\": 300, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSubscriptionMonthly.DQ Simultaneous Upgrade-Downgrade Sub-Months\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactSubscriptionMonthly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"DQ Simultaneous Upgrade-Downgrade Sub-Months\"}, \"Name\": \"FactSubscriptionMonthly.DQ Simultaneous Upgrade-Downgrade Sub-Months\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 360,
+          "z": 0,
+          "width": 1240,
+          "height": 330,
+          "config": "{\"name\": \"p5_notes\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 360, \"z\": 0, \"width\": 1240, \"height\": 330}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Key Audit Findings:\\n1. DQ-003 Conflicting Churn Indicators: 400 / 500 accounts disagree across accounts.churn_flag (110), subscriptions.churn_flag (312 accounts), and churn_events (352 accounts).\\n2. Pre-Signup Support Tickets: 1,077 / 2,000 (53.85%) support tickets have submitted_at < account.signup_date.\\n3. DQ-002 Out-of-Window Telemetry: 19,432 / 25,000 (77.73%) feature usage events fall outside subscription [start_date, end_date].\\n4. DQ-005 Missing CSAT: 825 / 2,000 (41.25%) support tickets have NULL satisfaction_score; non-null ratings span 3-5 only.\\n5. Pending Sources: Invoices (SRC-006), Marketing Campaigns (SRC-008), and Sales Opportunities (SRC-009) are pending.\"}]}]}}]}}}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # RevOps360
 ### Enterprise Business Revenue, Customer & Sales Intelligence Platform
 
-> **Project Status:** **Day 1 Complete** — Project initialization, raw dataset acquisition & quality profiling, Business Requirement Document (BRD), KPI Dictionary (16 KPIs), three-schema PostgreSQL warehouse design, and Analytics Requirements (22 business questions) are complete. Implementation begins in Day 2+ upon stakeholder approval.
+> **Project Status:** **Day 7 Complete & Browser-QA Verified (`PASS`)** — Modular React + TypeScript analytics dashboard (`frontend/`, 6 code-split pages wired to all `/api/v1` governed endpoints, live Chrome QA verified across 4 viewports with zero console errors, `npm run lint`/`build`/`test` passing `6 / 6`, and full Python regression suite passing `59 / 59`).
 
 ---
 
@@ -131,29 +131,42 @@ See [dataset_inventory.md](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/dat
 | Phase | Scope | Status |
 | :--- | :--- | :--- |
 | **Day 1** | Workspace & Git init, raw dataset acquisition & quality profiling, BRD, KPI Dictionary, DB schema design, Analytics Requirements | **Completed** |
-| **Day 2** | PostgreSQL Docker bootstrap, DDL migrations (`raw`, `staging`, `marts`), CSV ingestion pipeline, automated DQ tests | Pending Approval |
-| **Day 3** | `staging` & `marts` SQL transforms, `dim_date` & subscription monthly spine expansion, KPI reporting views (`vw_*`) | Pending |
-| **Day 4** | Exploratory Data Analysis (EDA), cohort retention matrix, support/usage churn diagnostics, 3-month MRR forecast & churn risk model | Pending |
-| **Day 5** | Power BI semantic model & dashboards (`powerbi/`), backend API & frontend UI (`backend/`, `frontend/`), end-to-end validation | Pending |
+| **Day 2** | Local PostgreSQL 16 setup, DDL migrations (`raw`, `staging`, `marts`), Python ETL pipeline, DQ validation & Pytest suite | **Completed** |
+| **Day 3** | Governed SQL KPI views (`19` views), `22` business queries, KPI reconciliation & Pytest suite | **Completed** |
+| **Day 4** | Pre-analysis validation, EDA notebook, 3-month MRR forecasting, churn validation gate & heuristic risk scoring | **Completed** |
+| **Day 5** | Power BI `.pbip`/TMDL semantic model, Power Query M, governed DAX measures, 5-page report & SQL reconciliation | **Completed (PBIP Ready for GUI Refresh)** |
+| **Day 6** | FastAPI REST backend (`backend/`, `20` `/api/v1` endpoints, OpenAPI, CORS & Pytest API suite) | **Completed** |
+| **Day 7** | Interactive React + TypeScript analytics dashboard (`frontend/`) consuming `/api/v1` & live browser QA | **Completed (Browser QA Passed)** |
 
 ---
 
-## 9. Installation Prerequisites
+## 9. Installation Prerequisites & Local PostgreSQL 16 Setup
 
 - **Git** (`>= 2.40`)
-- **Python** (`>= 3.11`)
-- **Docker & Docker Compose** (for containerized PostgreSQL 15+)
+- **Python** (`>= 3.11`) with `pandas`, `sqlalchemy`, `psycopg` (v3), `python-dotenv`, `pytest`
+- **PostgreSQL 16** (local Windows service `postgresql-x64-16` on `localhost:5432` — primary Day 2 setup; Docker Compose in [docker-compose.yml](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/docker-compose.yml) is an optional alternative if Docker Desktop is installed)
 - **Node.js** (`>= 18 LTS`, for future `frontend/` React development)
 - **Power BI Desktop** (Windows, for `.pbix` dashboards)
 
-### Environment Setup (Placeholder Configuration)
-1. Copy `.env.example` to `.env` and populate local credentials (never commit `.env`):
+### Local PostgreSQL 16 Setup & Running the ETL Pipeline
+1. Ensure the local PostgreSQL 16 service is running (`postgresql-x64-16` on `localhost:5432`).
+2. Create the database and role in PostgreSQL (e.g., via `psql` or pgAdmin as `postgres`):
+   ```sql
+   CREATE USER revops360_user WITH PASSWORD 'CHANGE_ME_STRONG_PASSWORD';
+   CREATE DATABASE revops360 OWNER revops360_user;
+   GRANT ALL PRIVILEGES ON DATABASE revops360 TO revops360_user;
+   ```
+3. Copy `.env.example` to `.env` and populate `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `DATABASE_URL` (never commit `.env`; if your password contains `@` or other URI-reserved characters, URL-encode them inside `DATABASE_URL`—for example `%40`—while keeping the raw password in `POSTGRES_PASSWORD`):
    ```powershell
    Copy-Item .env.example .env
    ```
-2. (Day 2+) Start PostgreSQL via Docker Compose:
+4. Run the idempotent ETL pipeline (applies any pending migrations, loads `raw`, transforms `staging`, loads `marts`, and computes DQ metrics):
    ```powershell
-   docker compose up -d postgres
+   python analytics/scripts/run_pipeline.py
+   ```
+5. Run the automated Pytest verification suite:
+   ```powershell
+   pytest -v
    ```
 
 ---
@@ -167,3 +180,20 @@ See [dataset_inventory.md](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/dat
 - [Source Register](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/data/documentation/source_register.md)
 - [Dataset Inventory](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/data/documentation/dataset_inventory.md)
 - [Data Quality Report](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/data/documentation/data_quality_report.md)
+- [Day 2 ETL Report](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/docs/reports/DAY_2_ETL_REPORT.md)
+- [Day 2 Data Quality Summary](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/analytics/reports/data_quality_summary.md)
+- [Day 3 SQL Analytics Report](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/docs/reports/DAY_3_SQL_ANALYTICS_REPORT.md)
+- [Governed SQL Views Catalog](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/database/views/README.md)
+- [Analytical SQL Queries Specification](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/docs/reports/ANALYTICAL_QUERIES.md)
+- [Day 4 Analytics Report](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/analytics/reports/DAY_4_ANALYTICS_REPORT.md)
+- [Forecasting Methodology & Backtests](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/docs/reports/FORECASTING_METHODOLOGY.md)
+- [Churn Model Validation & Risk Scoring](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/docs/reports/CHURN_MODEL_VALIDATION.md)
+- [EDA Jupyter Notebook](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/analytics/notebooks/01_revops360_eda.ipynb)
+- [Day 5 Power BI Report](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/docs/reports/DAY_5_POWERBI_REPORT.md)
+- [Power BI Project Guide](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/powerbi/README.md)
+- [Backend API README](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/backend/README.md)
+- [API Design Specification](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/docs/architecture/API_DESIGN.md)
+- [Day 6 Backend Report](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/docs/reports/DAY_6_BACKEND_REPORT.md)
+- [Frontend Dashboard README](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/frontend/README.md)
+- [Day 7 Frontend Report](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/docs/reports/DAY_7_FRONTEND_REPORT.md)
+- [Day 7 Manual Browser QA Report](file:///c:/Users/nrnik/OneDrive/Desktop/RevOps360/docs/DAY_7_MANUAL_QA_REPORT.md)

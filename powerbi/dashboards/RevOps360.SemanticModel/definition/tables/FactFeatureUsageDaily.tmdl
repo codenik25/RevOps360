@@ -1,0 +1,135 @@
+table FactFeatureUsageDaily
+	lineageTag: 4f3acf50-7de7-53cc-8237-aa0ac17ef070
+
+	/// Total product feature usage counts across telemetry events.
+	measure 'Feature Usage Volume' =
+			SUM(FactFeatureUsageDaily[usage_count])
+		formatString: #,##0
+		displayFolder: 04_Operations
+		lineageTag: 3b5a216b-08f2-5bed-9891-a3e1aa1c27e0
+
+	/// Application errors per 100 feature invocations.
+	measure 'Feature Error Rate per 100 Uses' =
+			DIVIDE(SUM(FactFeatureUsageDaily[error_count]) * 100, [Feature Usage Volume])
+		formatString: 0.00
+		displayFolder: 04_Operations
+		lineageTag: 01bd0c46-6cfd-51ce-95d2-ab874781b589
+
+	/// DQ-002: Telemetry rows outside subscription active windows (19,432 / 25,000).
+	measure 'DQ Out-of-Window Usage Events' =
+			CALCULATE(COUNTROWS(FactFeatureUsageDaily), FactFeatureUsageDaily[is_within_sub_window] = FALSE())
+		formatString: #,##0
+		displayFolder: 05_Data_Quality
+		lineageTag: 687abf0f-f437-5fdb-91f0-f4e0d274ee90
+
+	/// DQ-001: Rows involved in duplicate source_usage_id collisions (42 / 25,000).
+	measure 'DQ Duplicate Usage ID Rows' =
+			CALCULATE(COUNTROWS(FactFeatureUsageDaily), FactFeatureUsageDaily[dq_duplicate_usage_id_flag] = TRUE())
+		formatString: #,##0
+		displayFolder: 05_Data_Quality
+		lineageTag: 01837962-0767-5c5b-b1c9-0282925b0f7e
+
+	column usage_sk
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: df351441-3b03-562e-b3d2-338f59dfe070
+		summarizeBy: none
+		sourceColumn: usage_sk
+
+	column source_usage_id
+		dataType: string
+		lineageTag: 0aa564be-1d39-57b7-a655-34d56422d563
+		summarizeBy: none
+		sourceColumn: source_usage_id
+
+	column subscription_id
+		dataType: string
+		lineageTag: 3f3ec9fa-350b-5da2-b958-994c19d1ed62
+		summarizeBy: none
+		sourceColumn: subscription_id
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 004a7e0c-4b00-57b9-816e-7dc70f2a2a16
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+	column plan_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 34caa041-c931-5ca4-94fd-d03f1eba8de0
+		summarizeBy: none
+		sourceColumn: plan_sk
+
+	column usage_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1963b900-83d2-5bbd-8ba7-e1b10ccd8d97
+		summarizeBy: none
+		sourceColumn: usage_date_key
+
+	column feature_name
+		dataType: string
+		lineageTag: de1435d7-66d0-5f8b-8f54-bbc38049fa48
+		summarizeBy: none
+		sourceColumn: feature_name
+
+	column usage_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 45ddaade-470c-554a-806c-eccb9aa68534
+		summarizeBy: none
+		sourceColumn: usage_count
+
+	column usage_duration_secs
+		dataType: int64
+		formatString: #,##0
+		lineageTag: a4d4670b-e723-5253-97de-200e9eeea9a4
+		summarizeBy: none
+		sourceColumn: usage_duration_secs
+
+	column error_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 08ed9326-e846-5a9c-9cfd-ea9738cfbe0f
+		summarizeBy: none
+		sourceColumn: error_count
+
+	column is_beta_feature
+		dataType: boolean
+		lineageTag: 03034443-61db-5b67-9e54-f074651bf4e4
+		summarizeBy: none
+		sourceColumn: is_beta_feature
+
+	column is_within_sub_window
+		dataType: boolean
+		lineageTag: 21501be8-697f-5bc1-90c4-c848cd80119b
+		summarizeBy: none
+		sourceColumn: is_within_sub_window
+
+	column dq_usage_window_status
+		dataType: string
+		lineageTag: ad379fff-9616-5c06-afcb-36c019a773fb
+		summarizeBy: none
+		sourceColumn: dq_usage_window_status
+
+	column dq_duplicate_usage_id_flag
+		dataType: boolean
+		lineageTag: beadf741-5f5c-572c-b5ba-113817f2aa97
+		summarizeBy: none
+		sourceColumn: dq_duplicate_usage_id_flag
+
+	partition FactFeatureUsageDaily = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PostgresServer, PostgresDatabase),
+			    Data = Source{[Schema="marts",Item="fact_feature_usage_daily"]}[Data]
+			in
+			    Data

@@ -1,0 +1,6 @@
+model,mean_mae,mean_rmse,mean_mape_pct,folds,rmse_vs_naive_ratio
+Holt_Linear_ES,386752.4,460042.55,6.96,4,0.299
+Holt_Damped_ES,402724.01,478920.5,7.31,4,0.311
+Quadratic_Trend,585663.57,642448.34,10.26,4,0.417
+Naive_Baseline,1391414.83,1540838.87,28.6,4,1.0
+Moving_Avg_3M,1885081.58,1998175.22,39.78,4,1.297

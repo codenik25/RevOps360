@@ -1,0 +1,109 @@
+table VwCustomerHealth360
+	lineageTag: 77b2f37e-94ee-5120-8c9c-a728c7fb5174
+
+	column customer_sk
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 004a7e0c-4b00-57b9-816e-7dc70f2a2a16
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+	column account_id
+		dataType: string
+		lineageTag: 171bbcbe-f179-57a9-9f48-99554f911838
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column account_name
+		dataType: string
+		lineageTag: 2cdc1e1e-212c-5952-8c55-e14f07226b4c
+		summarizeBy: none
+		sourceColumn: account_name
+
+	column current_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: c76ac88b-d40e-5ab9-90e1-5e5687b28e84
+		summarizeBy: none
+		sourceColumn: current_mrr_usd
+
+	column current_arr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: 6624123b-3697-5e3d-881e-589dfe929635
+		summarizeBy: none
+		sourceColumn: current_arr_usd
+
+	column current_active_paid_subs
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 6f5b0fd8-dc20-5513-af8b-9b9a50b81049
+		summarizeBy: none
+		sourceColumn: current_active_paid_subs
+
+	column lifetime_churned_paid_subs
+		dataType: int64
+		formatString: #,##0
+		lineageTag: eb2817e7-f302-5cf5-afa4-46afc9b86b79
+		summarizeBy: none
+		sourceColumn: lifetime_churned_paid_subs
+
+	column total_tickets
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 589f5d9a-b999-5761-994d-a457cd8d0003
+		summarizeBy: none
+		sourceColumn: total_tickets
+
+	column escalated_tickets
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9dff8474-66e9-5696-84ef-b92a4525632b
+		summarizeBy: none
+		sourceColumn: escalated_tickets
+
+	column avg_resolution_hours
+		dataType: double
+		formatString: 0.00
+		lineageTag: f6dc12f5-1410-5268-871a-1a869d184fe5
+		summarizeBy: none
+		sourceColumn: avg_resolution_hours
+
+	column avg_satisfaction_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: 260dbc9d-8db7-5096-b5a7-d15047172191
+		summarizeBy: none
+		sourceColumn: avg_satisfaction_score
+
+	column distinct_features_used
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 5c9af3c2-eed6-58c4-bed6-01e9078b7345
+		summarizeBy: none
+		sourceColumn: distinct_features_used
+
+	column total_usage_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 477e25f6-d6ff-5914-aad9-82a33c2ed6af
+		summarizeBy: none
+		sourceColumn: total_usage_count
+
+	column total_error_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d7d275c6-4f3b-5942-8b9e-797af69c6b3f
+		summarizeBy: none
+		sourceColumn: total_error_count
+
+	partition VwCustomerHealth360 = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PostgresServer, PostgresDatabase),
+			    Data = Source{[Schema="marts",Item="vw_customer_health_360"]}[Data]
+			in
+			    Data

@@ -1,0 +1,52 @@
+table DimPlan
+	lineageTag: 9bcfba3a-2173-55b6-80ee-b6a871cc4088
+
+	column plan_sk
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 34caa041-c931-5ca4-94fd-d03f1eba8de0
+		summarizeBy: none
+		sourceColumn: plan_sk
+
+	column plan_tier
+		dataType: string
+		sortByColumn: tier_rank
+		lineageTag: 5832eb1b-4a08-5842-b23b-bfbece47b964
+		summarizeBy: none
+		sourceColumn: plan_tier
+
+	column billing_frequency
+		dataType: string
+		lineageTag: 72950de2-1b27-568b-b4aa-6b101dde5552
+		summarizeBy: none
+		sourceColumn: billing_frequency
+
+	column is_trial_plan
+		dataType: boolean
+		lineageTag: 6fa8d3ee-5f11-5aa6-a726-e190b0934126
+		summarizeBy: none
+		sourceColumn: is_trial_plan
+
+	column unit_price_per_seat_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: 232f19e9-80c1-5fdb-bdff-ae47846c1c8f
+		summarizeBy: none
+		sourceColumn: unit_price_per_seat_usd
+
+	column tier_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 874cfc26-94d2-5250-a20d-b2cf106da9ee
+		summarizeBy: none
+		sourceColumn: tier_rank
+
+	partition DimPlan = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PostgresServer, PostgresDatabase),
+			    Data = Source{[Schema="marts",Item="dim_plan"]}[Data]
+			in
+			    Data

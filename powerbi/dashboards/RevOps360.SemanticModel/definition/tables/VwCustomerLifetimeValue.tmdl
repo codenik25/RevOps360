@@ -1,0 +1,93 @@
+table VwCustomerLifetimeValue
+	lineageTag: d271c474-46f6-5acc-92f9-972fcb642d60
+
+	/// KPI-007 segment Gross Revenue CLV (100% margin TBD; NULL if 0% logo churn).
+	measure 'Gross Revenue CLV (Segment Table)' =
+			SELECTEDVALUE(VwCustomerLifetimeValue[gross_revenue_clv_logo_usd])
+		formatString: $#,##0.00
+		displayFolder: 02_Customer
+		lineageTag: 5c6d4bc3-6ed1-5918-a993-7f8b5f427762
+
+	/// Supplementary Gross Revenue CLV using subscription-level churn rate.
+	measure 'Sub-Churn Implied Gross Revenue CLV' =
+			SELECTEDVALUE(VwCustomerLifetimeValue[sub_churn_implied_clv_usd])
+		formatString: $#,##0.00
+		displayFolder: 02_Customer
+		lineageTag: 8b7faa38-61d0-5fc3-a3f2-ac9e4387bc21
+
+	column segment_type
+		dataType: string
+		lineageTag: 432cc7f8-210f-5654-a20b-061db1d063a0
+		summarizeBy: none
+		sourceColumn: segment_type
+
+	column segment_value
+		dataType: string
+		lineageTag: f2cab185-3a88-5780-a4bd-7ca7309d2d4d
+		summarizeBy: none
+		sourceColumn: segment_value
+
+	column latest_paying_accounts
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d5a02dba-6ba3-5247-a5ee-90dfb7475e38
+		summarizeBy: none
+		sourceColumn: latest_paying_accounts
+
+	column latest_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: e0360a7a-7b40-596d-9899-d4bcdb68c374
+		summarizeBy: none
+		sourceColumn: latest_mrr_usd
+
+	column latest_arpc_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: bd97fdf2-836d-53d1-91e8-dcbcf12ae6bb
+		summarizeBy: none
+		sourceColumn: latest_arpc_usd
+
+	column avg_monthly_logo_churn_pct
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 4125e60b-a265-5b09-9839-36b17171a8f3
+		summarizeBy: none
+		sourceColumn: avg_monthly_logo_churn_pct
+
+	column gross_revenue_clv_logo_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: 31149c33-405a-59a6-b830-40bd89063d87
+		summarizeBy: none
+		sourceColumn: gross_revenue_clv_logo_usd
+
+	column avg_monthly_sub_churn_pct
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 75bddb8b-d9f0-5978-b157-45597e062a44
+		summarizeBy: none
+		sourceColumn: avg_monthly_sub_churn_pct
+
+	column sub_churn_implied_clv_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: fb9e7b9d-b5af-589f-a3d8-5517bfd6fe4b
+		summarizeBy: none
+		sourceColumn: sub_churn_implied_clv_usd
+
+	column avg_realized_cumulative_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: ebf88970-38ea-534a-9d2a-7f8ac7335f2c
+		summarizeBy: none
+		sourceColumn: avg_realized_cumulative_mrr_usd
+
+	partition VwCustomerLifetimeValue = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PostgresServer, PostgresDatabase),
+			    Data = Source{[Schema="marts",Item="vw_customer_lifetime_value"]}[Data]
+			in
+			    Data

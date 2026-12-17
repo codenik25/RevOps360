@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-59453e46f781eae9394ba7eb68533069"}, "mark": {"type": "bar", "color": "#2ca02c"}, "encoding": {"tooltip": [{"field": "country", "type": "nominal"}, {"field": "active_paying_accounts", "type": "quantitative"}, {"field": "mrr_usd", "type": "quantitative"}, {"field": "arpc_usd", "type": "quantitative"}, {"field": "mrr_share_pct", "type": "quantitative"}], "x": {"field": "country", "sort": "-y", "title": "Country", "type": "nominal"}, "y": {"field": "mrr_usd", "title": "Dec 2024 MRR (USD)", "type": "quantitative"}}, "height": 300, "title": "December 2024 MRR by Country", "width": 500, "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json", "datasets": {"data-59453e46f781eae9394ba7eb68533069": [{"country": "US", "active_paying_accounts": 291, "mrr_usd": 5988874.0, "arpc_usd": 20580.32, "mrr_share_pct": 58.95}, {"country": "IN", "active_paying_accounts": 49, "mrr_usd": 1112736.0, "arpc_usd": 22708.9, "mrr_share_pct": 10.95}, {"country": "UK", "active_paying_accounts": 58, "mrr_usd": 1045192.0, "arpc_usd": 18020.55, "mrr_share_pct": 10.29}, {"country": "AU", "active_paying_accounts": 32, "mrr_usd": 751431.0, "arpc_usd": 23482.22, "mrr_share_pct": 7.4}, {"country": "FR", "active_paying_accounts": 22, "mrr_usd": 489233.0, "arpc_usd": 22237.86, "mrr_share_pct": 4.82}, {"country": "CA", "active_paying_accounts": 23, "mrr_usd": 434235.0, "arpc_usd": 18879.78, "mrr_share_pct": 4.27}, {"country": "DE", "active_paying_accounts": 25, "mrr_usd": 337907.0, "arpc_usd": 13516.28, "mrr_share_pct": 3.33}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

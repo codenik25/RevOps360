@@ -1,0 +1,87 @@
+table DimDate
+	lineageTag: e55f75d9-4024-5699-8617-de5a98096979
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 35d88280-6e4f-5094-8cb2-95484061fa5a
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 222c0b7c-39fa-5519-9ff2-36793675ad78
+		summarizeBy: none
+		sourceColumn: full_date
+
+	column year_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f5f9b93-4498-5dc7-b4c2-922d8d3d222c
+		summarizeBy: none
+		sourceColumn: year_num
+
+	column quarter_num
+		dataType: int64
+		formatString: 0
+		lineageTag: f2ccd5bd-9ca9-56ea-9b4e-6cd1fbcbdcab
+		summarizeBy: none
+		sourceColumn: quarter_num
+
+	column year_quarter
+		dataType: string
+		lineageTag: 7224acaf-eee5-5d68-83d2-023f4742fab1
+		summarizeBy: none
+		sourceColumn: year_quarter
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: d8c8cbfa-846a-5a06-81ea-8d93cb8223cd
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		sortByColumn: month_num
+		lineageTag: a0504b5c-395d-5561-910c-2e489c19877c
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column year_month
+		dataType: string
+		lineageTag: 02c40467-592a-510b-aa2d-9e66dd7e167e
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column month_start_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 33f966ca-a9fd-54c1-99d6-2ecc84efe1b6
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+	column month_end_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6a8a6448-a6ec-5adf-87cf-ddaccb3d1a8f
+		summarizeBy: none
+		sourceColumn: month_end_date
+
+	column is_month_end
+		dataType: boolean
+		lineageTag: 57258c02-90e9-5839-aa07-ddcf40aa6a1c
+		summarizeBy: none
+		sourceColumn: is_month_end
+
+	partition DimDate = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PostgresServer, PostgresDatabase),
+			    Data = Source{[Schema="marts",Item="dim_date"]}[Data]
+			in
+			    Data

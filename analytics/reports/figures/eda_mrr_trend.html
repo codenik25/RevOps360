@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-a4722e0a29ebef0b92205632bca2f729"}, "mark": {"type": "area", "color": "#1f77b4", "fillOpacity": 0.25, "line": {"color": "#1f77b4"}}, "encoding": {"tooltip": [{"field": "year_month", "type": "nominal"}, {"field": "mrr_usd", "type": "quantitative"}, {"field": "arr_usd", "type": "quantitative"}, {"field": "active_paying_accounts", "type": "quantitative"}, {"field": "mom_mrr_growth_pct", "type": "quantitative"}], "x": {"field": "year_month", "title": "Month", "type": "nominal"}, "y": {"field": "mrr_usd", "title": "MRR (USD)", "type": "quantitative"}}, "height": 320, "title": "RevOps360 Monthly Recurring Revenue (Synthetic RavenStack, 2023-01 to 2024-12)", "width": 700, "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json", "datasets": {"data-a4722e0a29ebef0b92205632bca2f729": [{"year_month": "2023-01", "mrr_usd": 4684.0, "arr_usd": 56208.0, "active_paying_accounts": 2, "mom_mrr_growth_pct": null}, {"year_month": "2023-02", "mrr_usd": 15763.0, "arr_usd": 189156.0, "active_paying_accounts": 9, "mom_mrr_growth_pct": 236.53}, {"year_month": "2023-03", "mrr_usd": 41648.0, "arr_usd": 499776.0, "active_paying_accounts": 19, "mom_mrr_growth_pct": 164.21}, {"year_month": "2023-04", "mrr_usd": 83191.0, "arr_usd": 998292.0, "active_paying_accounts": 33, "mom_mrr_growth_pct": 99.75}, {"year_month": "2023-05", "mrr_usd": 169110.0, "arr_usd": 2029320.0, "active_paying_accounts": 46, "mom_mrr_growth_pct": 103.28}, {"year_month": "2023-06", "mrr_usd": 242921.0, "arr_usd": 2915052.0, "active_paying_accounts": 64, "mom_mrr_growth_pct": 43.65}, {"year_month": "2023-07", "mrr_usd": 363115.0, "arr_usd": 4357380.0, "active_paying_accounts": 79, "mom_mrr_growth_pct": 49.48}, {"year_month": "2023-08", "mrr_usd": 528050.0, "arr_usd": 6336600.0, "active_paying_accounts": 104, "mom_mrr_growth_pct": 45.42}, {"year_month": "2023-09", "mrr_usd": 644272.0, "arr_usd": 7731264.0, "active_paying_accounts": 119, "mom_mrr_growth_pct": 22.01}, {"year_month": "2023-10", "mrr_usd": 821288.0, "arr_usd": 9855456.0, "active_paying_accounts": 137, "mom_mrr_growth_pct": 27.48}, {"year_month": "2023-11", "mrr_usd": 1014948.0, "arr_usd": 12179376.0, "active_paying_accounts": 159, "mom_mrr_growth_pct": 23.58}, {"year_month": "2023-12", "mrr_usd": 1262113.0, "arr_usd": 15145356.0, "active_paying_accounts": 185, "mom_mrr_growth_pct": 24.35}, {"year_month": "2024-01", "mrr_usd": 1522685.0, "arr_usd": 18272220.0, "active_paying_accounts": 206, "mom_mrr_growth_pct": 20.65}, {"year_month": "2024-02", "mrr_usd": 1873778.0, "arr_usd": 22485336.0, "active_paying_accounts": 225, "mom_mrr_growth_pct": 23.06}, {"year_month": "2024-03", "mrr_usd": 2276266.0, "arr_usd": 27315192.0, "active_paying_accounts": 250, "mom_mrr_growth_pct": 21.48}, {"year_month": "2024-04", "mrr_usd": 2707236.0, "arr_usd": 32486832.0, "active_paying_accounts": 274, "mom_mrr_growth_pct": 18.93}, {"year_month": "2024-05", "mrr_usd": 3316249.0, "arr_usd": 39794988.0, "active_paying_accounts": 302, "mom_mrr_growth_pct": 22.5}, {"year_month": "2024-06", "mrr_usd": 3833405.0, "arr_usd": 46000860.0, "active_paying_accounts": 333, "mom_mrr_growth_pct": 15.59}, {"year_month": "2024-07", "mrr_usd": 4513192.0, "arr_usd": 54158304.0, "active_paying_accounts": 360, "mom_mrr_growth_pct": 17.73}, {"year_month": "2024-08", "mrr_usd": 5120881.0, "arr_usd": 61450572.0, "active_paying_accounts": 384, "mom_mrr_growth_pct": 13.46}, {"year_month": "2024-09", "mrr_usd": 6035345.0, "arr_usd": 72424140.0, "active_paying_accounts": 414, "mom_mrr_growth_pct": 17.86}, {"year_month": "2024-10", "mrr_usd": 7098896.0, "arr_usd": 85186752.0, "active_paying_accounts": 437, "mom_mrr_growth_pct": 17.62}, {"year_month": "2024-11", "mrr_usd": 8460824.0, "arr_usd": 101529888.0, "active_paying_accounts": 474, "mom_mrr_growth_pct": 19.19}, {"year_month": "2024-12", "mrr_usd": 10159608.0, "arr_usd": 121915296.0, "active_paying_accounts": 500, "mom_mrr_growth_pct": 20.08}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

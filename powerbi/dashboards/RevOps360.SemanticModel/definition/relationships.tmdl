@@ -1,0 +1,77 @@
+relationship 72e5429c-5f8e-5f34-bf44-6aff0bef3788
+	fromColumn: FactSubscriptionMonthly.snapshot_month_key
+	toColumn: DimDate.date_key
+
+relationship 3f198f5e-50bf-5836-a1be-5f2021010df0
+	fromColumn: FactSubscriptionMonthly.customer_sk
+	toColumn: DimCustomer.customer_sk
+
+relationship cd028af1-f322-5f70-8f35-5b8412b4a32d
+	fromColumn: FactSubscriptionMonthly.plan_sk
+	toColumn: DimPlan.plan_sk
+
+relationship 7814ebd5-8af7-5703-b8ad-51a6c599ad7c
+	fromColumn: FactSubscriptionMonthly.channel_sk
+	toColumn: DimChannel.channel_sk
+	isActive: false
+
+relationship 0a7fdaf1-cd0c-5c5f-a801-f7cf2bdbdc05
+	fromColumn: VwAccountMonthlyMRR.snapshot_month_key
+	toColumn: DimDate.date_key
+
+relationship 8da2a3c7-969c-5db9-98ef-b82ecea0ffee
+	fromColumn: VwAccountMonthlyMRR.customer_sk
+	toColumn: DimCustomer.customer_sk
+
+relationship e8cc5fbd-4c81-5afe-b812-a28d7b3136d6
+	fromColumn: FactSupportTicket.submitted_date_key
+	toColumn: DimDate.date_key
+
+relationship 3656c3df-4e39-551b-bb6e-77ed655c2c11
+	fromColumn: FactSupportTicket.closed_date_key
+	toColumn: DimDate.date_key
+	isActive: false
+
+relationship 7dcca44a-ff12-5310-9f96-781a66f79c7b
+	fromColumn: FactSupportTicket.customer_sk
+	toColumn: DimCustomer.customer_sk
+
+relationship e7ce4a68-dd61-5210-99b4-8bd11d13be8c
+	fromColumn: FactFeatureUsageDaily.usage_date_key
+	toColumn: DimDate.date_key
+
+relationship bf0fcfc5-0b4c-57f3-9dfb-48c08f323434
+	fromColumn: FactFeatureUsageDaily.customer_sk
+	toColumn: DimCustomer.customer_sk
+
+relationship 585080ec-4610-5343-a7de-f542f94f36ea
+	fromColumn: FactFeatureUsageDaily.plan_sk
+	toColumn: DimPlan.plan_sk
+
+relationship 2d460beb-d934-5879-acdb-bb3f9a8a46c8
+	fromColumn: FactChurnEvent.churn_date_key
+	toColumn: DimDate.date_key
+
+relationship f2cca46f-7225-5e5c-9f08-57da4dfd8074
+	fromColumn: FactChurnEvent.customer_sk
+	toColumn: DimCustomer.customer_sk
+
+relationship 543608ce-ebf3-5d83-8ec2-dc40ad90798e
+	fromColumn: DimCustomer.channel_sk
+	toColumn: DimChannel.channel_sk
+
+relationship 1949e5ac-815e-5ef2-954d-7459e4cb0570
+	fromColumn: DimCustomer.signup_month_key
+	toColumn: DimDate.date_key
+	isActive: false
+
+relationship 8ec99cea-d8d3-5a62-935e-8a2fd9a201fe
+	fromColumn: DimCustomer.initial_plan_sk
+	toColumn: DimPlan.plan_sk
+	isActive: false
+
+relationship e2408d59-c685-5492-886f-9d66daac2970
+	fromColumn: VwCustomerHealth360.customer_sk
+	toColumn: DimCustomer.customer_sk
+	fromCardinality: one
+	toCardinality: one

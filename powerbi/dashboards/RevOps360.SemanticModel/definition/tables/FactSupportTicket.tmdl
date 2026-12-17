@@ -1,0 +1,142 @@
+table FactSupportTicket
+	lineageTag: 84055909-3862-5575-8253-b03e7ea1d2b6
+
+	/// Total customer support tickets submitted.
+	measure 'Support Ticket Volume' =
+			COUNTROWS(FactSupportTicket)
+		formatString: #,##0
+		displayFolder: 04_Operations
+		lineageTag: 73a66973-ba83-5688-8055-6ed6a6d62edb
+
+	/// Mean support ticket resolution time in hours.
+	measure 'Average Resolution Time' =
+			AVERAGE(FactSupportTicket[resolution_time_hours])
+		formatString: 0.00
+		displayFolder: 04_Operations
+		lineageTag: 9e15d2f3-6af0-53d0-b3c2-2f34a7f04185
+
+	/// Mean CSAT (DQ-005: NULLs preserved; observed scores 3-5 only).
+	measure 'Average Satisfaction Score' =
+			AVERAGE(FactSupportTicket[satisfaction_score])
+		formatString: 0.00
+		displayFolder: 04_Operations
+		lineageTag: 983cfa4a-3f86-510f-88b2-9becd485312f
+
+	/// Share of tickets with a non-null CSAT rating.
+	measure 'CSAT Response Rate %' =
+			DIVIDE(COUNT(FactSupportTicket[satisfaction_score]), [Support Ticket Volume])
+		formatString: 0.00%
+		displayFolder: 04_Operations
+		lineageTag: 64ec4311-0b17-5f47-a322-689f6d146732
+
+	/// DQ-005: Support tickets with missing satisfaction_score (825 / 2,000).
+	measure 'DQ Null CSAT Tickets' =
+			CALCULATE(COUNTROWS(FactSupportTicket), ISBLANK(FactSupportTicket[satisfaction_score]))
+		formatString: #,##0
+		displayFolder: 05_Data_Quality
+		lineageTag: 24c3b900-5da8-5c08-ab34-c01e49fca984
+
+	/// Tickets submitted before account signup_date (1,077 / 2,000).
+	measure 'DQ Tickets Before Account Signup' =
+			CALCULATE(
+			    COUNTROWS(FactSupportTicket),
+			    FILTER(FactSupportTicket, FactSupportTicket[submitted_at] < RELATED(DimCustomer[signup_date]))
+			)
+		formatString: #,##0
+		displayFolder: 05_Data_Quality
+		lineageTag: 1e7ef8e4-f373-5d0f-892b-df7ea23b108f
+
+	column ticket_sk
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 3a16793e-52ca-5f05-b377-2e8ab9f1a24b
+		summarizeBy: none
+		sourceColumn: ticket_sk
+
+	column ticket_id
+		dataType: string
+		lineageTag: 4ab7527a-2a42-5e19-b0e8-85e53c1d4b1e
+		summarizeBy: none
+		sourceColumn: ticket_id
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 004a7e0c-4b00-57b9-816e-7dc70f2a2a16
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+	column submitted_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1a04cdf9-2158-5892-a8de-9e1421a0832f
+		summarizeBy: none
+		sourceColumn: submitted_date_key
+
+	column closed_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2d774b16-a98f-55f8-803f-82be228861d9
+		summarizeBy: none
+		sourceColumn: closed_date_key
+
+	column submitted_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a1c8ad64-5a02-50b3-ba5b-3e4847bd12f3
+		summarizeBy: none
+		sourceColumn: submitted_at
+
+	column closed_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b58137ee-e6f0-59a7-be93-4ce47393b15c
+		summarizeBy: none
+		sourceColumn: closed_at
+
+	column priority
+		dataType: string
+		lineageTag: a979092a-68ca-5588-ab81-5615bd66cd00
+		summarizeBy: none
+		sourceColumn: priority
+
+	column resolution_time_hours
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 063cef9c-e854-5261-ba9e-3f181e6c4445
+		summarizeBy: none
+		sourceColumn: resolution_time_hours
+
+	column first_response_time_minutes
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f6b89687-1218-5fd3-885f-139fa7b4232e
+		summarizeBy: none
+		sourceColumn: first_response_time_minutes
+
+	column satisfaction_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 0103fb4d-8b85-558a-a23b-ddadb3f7cb4e
+		summarizeBy: none
+		sourceColumn: satisfaction_score
+
+	column escalation_flag
+		dataType: boolean
+		lineageTag: 486053bc-4572-5cd4-8e93-da0b3fdb9df8
+		summarizeBy: none
+		sourceColumn: escalation_flag
+
+	partition FactSupportTicket = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PostgresServer, PostgresDatabase),
+			    Data = Source{[Schema="marts",Item="fact_support_ticket"]}[Data]
+			in
+			    Data

@@ -1,0 +1,60 @@
+{
+  "reconciliation_rows": 26,
+  "plan_mrr_2024_12": [
+    {
+      "plan_tier": "Enterprise",
+      "mrr_usd": 7546876.0
+    },
+    {
+      "plan_tier": "Pro",
+      "mrr_usd": 1924818.0
+    },
+    {
+      "plan_tier": "Basic",
+      "mrr_usd": 687914.0
+    }
+  ],
+  "region_mrr_2024_12": [
+    {
+      "country": "US",
+      "mrr_usd": 5988874.0
+    },
+    {
+      "country": "IN",
+      "mrr_usd": 1112736.0
+    },
+    {
+      "country": "UK",
+      "mrr_usd": 1045192.0
+    },
+    {
+      "country": "AU",
+      "mrr_usd": 751431.0
+    },
+    {
+      "country": "FR",
+      "mrr_usd": 489233.0
+    },
+    {
+      "country": "CA",
+      "mrr_usd": 434235.0
+    },
+    {
+      "country": "DE",
+      "mrr_usd": 337907.0
+    }
+  ],
+  "dq_metrics": {
+    "support_ticket_volume": 2000,
+    "avg_resolution_hours": 35.86,
+    "avg_satisfaction_score": 3.98,
+    "csat_coverage_pct": 58.75,
+    "feature_usage_volume": 250525,
+    "dq_conflicting_churn_accounts": 400,
+    "dq_out_of_window_usage": 19432,
+    "dq_dup_usage_id_rows": 42,
+    "dq_null_csat": 825,
+    "dq_tickets_before_signup": 1077,
+    "dq_conflicting_sub_months": 144
+  }
+}

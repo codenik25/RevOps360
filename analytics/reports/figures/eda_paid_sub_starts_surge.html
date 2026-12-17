@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-58f1f4c034ba7a039df5339e86e5f9e4"}, "mark": {"type": "bar", "color": "#ff7f0e"}, "encoding": {"tooltip": [{"field": "start_ym", "type": "nominal"}, {"field": "started_paid_subs", "type": "quantitative"}, {"field": "started_paid_mrr", "type": "quantitative"}, {"field": "eventually_churned", "type": "quantitative"}], "x": {"field": "start_ym", "title": "Subscription Start Month", "type": "nominal"}, "y": {"field": "started_paid_subs", "title": "New Paid Subscriptions Started", "type": "quantitative"}}, "height": 300, "title": "Synthetic Right-Boundary Surge: Monthly Paid Subscription Starts", "width": 700, "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json", "datasets": {"data-58f1f4c034ba7a039df5339e86e5f9e4": [{"start_ym": "2023-01", "started_paid_subs": 3, "started_paid_mrr": 4684.0, "eventually_churned": 0}, {"start_ym": "2023-02", "started_paid_subs": 10, "started_paid_mrr": 11079.0, "eventually_churned": 4}, {"start_ym": "2023-03", "started_paid_subs": 14, "started_paid_mrr": 25885.0, "eventually_churned": 2}, {"start_ym": "2023-04", "started_paid_subs": 24, "started_paid_mrr": 41788.0, "eventually_churned": 1}, {"start_ym": "2023-05", "started_paid_subs": 27, "started_paid_mrr": 85919.0, "eventually_churned": 4}, {"start_ym": "2023-06", "started_paid_subs": 37, "started_paid_mrr": 74987.0, "eventually_churned": 4}, {"start_ym": "2023-07", "started_paid_subs": 48, "started_paid_mrr": 120422.0, "eventually_churned": 7}, {"start_ym": "2023-08", "started_paid_subs": 68, "started_paid_mrr": 165621.0, "eventually_churned": 7}, {"start_ym": "2023-09", "started_paid_subs": 52, "started_paid_mrr": 116222.0, "eventually_churned": 12}, {"start_ym": "2023-10", "started_paid_subs": 73, "started_paid_mrr": 182518.0, "eventually_churned": 7}, {"start_ym": "2023-11", "started_paid_subs": 94, "started_paid_mrr": 217219.0, "eventually_churned": 10}, {"start_ym": "2023-12", "started_paid_subs": 105, "started_paid_mrr": 267264.0, "eventually_churned": 9}, {"start_ym": "2024-01", "started_paid_subs": 113, "started_paid_mrr": 276933.0, "eventually_churned": 10}, {"start_ym": "2024-02", "started_paid_subs": 126, "started_paid_mrr": 365442.0, "eventually_churned": 17}, {"start_ym": "2024-03", "started_paid_subs": 157, "started_paid_mrr": 421916.0, "eventually_churned": 9}, {"start_ym": "2024-04", "started_paid_subs": 159, "started_paid_mrr": 445858.0, "eventually_churned": 16}, {"start_ym": "2024-05", "started_paid_subs": 214, "started_paid_mrr": 632549.0, "eventually_churned": 19}, {"start_ym": "2024-06", "started_paid_subs": 203, "started_paid_mrr": 537758.0, "eventually_churned": 14}, {"start_ym": "2024-07", "started_paid_subs": 290, "started_paid_mrr": 707816.0, "eventually_churned": 17}, {"start_ym": "2024-08", "started_paid_subs": 284, "started_paid_mrr": 648426.0, "eventually_churned": 23}, {"start_ym": "2024-09", "started_paid_subs": 363, "started_paid_mrr": 992366.0, "eventually_churned": 38}, {"start_ym": "2024-10", "started_paid_subs": 424, "started_paid_mrr": 1173608.0, "eventually_churned": 34}, {"start_ym": "2024-11", "started_paid_subs": 527, "started_paid_mrr": 1549040.0, "eventually_churned": 56}, {"start_ym": "2024-12", "started_paid_subs": 807, "started_paid_mrr": 2273427.0, "eventually_churned": 88}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

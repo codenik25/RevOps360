@@ -1,0 +1,27 @@
+dax_measure,pg_source,pg_value,numeric_value
+MRR (2024-12),marts.vw_executive_kpi_monthly / fact_subscription_monthly,"$10,159,608.00",10159608.0
+ARR (2024-12),marts.vw_executive_kpi_monthly,"$121,915,296.00",121915296.0
+MoM MRR Growth % (2024-12),marts.vw_executive_kpi_monthly,20.08%,20.08
+New MRR (2024-12),marts.vw_account_monthly_mrr,"$496,667.00",496667.0
+Expansion MRR (2024-12),marts.vw_account_monthly_mrr,"$1,365,101.00",1365101.0
+Contraction MRR (2024-12),marts.vw_account_monthly_mrr,"$162,984.00",162984.0
+Churned MRR (2024-12),marts.vw_account_monthly_mrr,$0.00,0.0
+New MRR (24M Total),marts.vw_account_monthly_mrr,"$2,520,665.00",2520665.0
+Expansion MRR (24M Total),marts.vw_account_monthly_mrr,"$8,171,641.00",8171641.0
+Contraction MRR (24M Total),marts.vw_account_monthly_mrr,"$524,123.00",524123.0
+Churned MRR (24M Total),marts.vw_account_monthly_mrr,"$18,507.00",18507.0
+ARPC (2024-12),marts.vw_executive_kpi_monthly,"$20,319.22",20319.22
+Active Paying Customers (2024-12),marts.vw_executive_kpi_monthly,500,500.0
+New Customers (24M Total),marts.vw_customer_acquisition_monthly,500,500.0
+Customer Acquisition Trend (Signups 24M),marts.dim_customer,500,500.0
+Customer Retention % (2024-12),marts.vw_executive_kpi_monthly,100.00%,100.0
+Account Logo Churn % (2024-12),marts.vw_executive_kpi_monthly,0.00%,0.0
+Subscription Churn % (2024-12),marts.vw_executive_kpi_monthly,2.49%,2.49
+NRR % (2024-12),marts.vw_executive_kpi_monthly,114.21%,114.21
+GRR % (2024-12),marts.vw_executive_kpi_monthly,98.07%,98.07
+Gross Revenue CLV (Overall Logo Basis),marts.vw_customer_lifetime_value,"$46,886,600.15",46886600.15
+Cohort Retention % (Mean M+12 Logo),marts.vw_cohort_retention_matrix,100.00%,100.0
+Support Ticket Volume (All Time),marts.fact_support_ticket,2000,2000.0
+Average Resolution Time (Hours),marts.fact_support_ticket,35.86,35.86
+Average Satisfaction Score (CSAT),marts.fact_support_ticket,3.98,3.98
+Feature Usage Volume (All Time),marts.fact_feature_usage_daily,250525,250525.0

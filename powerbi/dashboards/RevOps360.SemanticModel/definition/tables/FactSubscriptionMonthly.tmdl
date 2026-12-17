@@ -1,0 +1,263 @@
+table FactSubscriptionMonthly
+	lineageTag: fc9aba5b-2824-5d10-849a-d9354a10840a
+
+	/// KPI-001: Ending paid Monthly Recurring Revenue (excludes trial subscriptions).
+	measure MRR =
+			VAR _MaxSelectedKey = MAX(DimDate[date_key])
+			VAR _EffectiveSnapshotKey =
+			    CALCULATE(
+			        MAX(FactSubscriptionMonthly[snapshot_month_key]),
+			        REMOVEFILTERS(DimPlan),
+			        REMOVEFILTERS(DimCustomer),
+			        REMOVEFILTERS(DimChannel),
+			        DimDate[date_key] <= _MaxSelectedKey
+			    )
+			RETURN
+			CALCULATE(
+			    SUM(FactSubscriptionMonthly[mrr_amount_usd]),
+			    FactSubscriptionMonthly[is_trial] = FALSE(),
+			    FactSubscriptionMonthly[is_active_at_month_end] = TRUE(),
+			    FactSubscriptionMonthly[snapshot_month_key] = _EffectiveSnapshotKey
+			)
+		formatString: $#,##0.00
+		displayFolder: 01_Revenue
+		lineageTag: 205cee56-dcda-5f74-b738-8d445398555c
+
+	/// KPI-002: Annualized Recurring Revenue (MRR x 12).
+	measure ARR =
+			[MRR] * 12
+		formatString: $#,##0.00
+		displayFolder: 01_Revenue
+		lineageTag: dac39609-2ed4-5041-9daf-8b1ab787d680
+
+	/// Prior month-end paid MRR for MoM growth calculations.
+	measure 'Prior Month MRR' =
+			VAR _MaxSelectedKey = MAX(DimDate[date_key])
+			VAR _EffectiveDate =
+			    CALCULATE(
+			        MAX(DimDate[month_end_date]),
+			        FILTER(
+			            ALL(DimDate),
+			            DimDate[date_key] = CALCULATE(
+			                MAX(FactSubscriptionMonthly[snapshot_month_key]),
+			                REMOVEFILTERS(DimPlan),
+			                REMOVEFILTERS(DimCustomer),
+			                REMOVEFILTERS(DimChannel),
+			                DimDate[date_key] <= _MaxSelectedKey
+			            )
+			        )
+			    )
+			VAR _PriorMonthEnd = EOMONTH(_EffectiveDate, -1)
+			VAR _PriorKey = YEAR(_PriorMonthEnd) * 10000 + MONTH(_PriorMonthEnd) * 100 + DAY(_PriorMonthEnd)
+			RETURN
+			CALCULATE(
+			    SUM(FactSubscriptionMonthly[mrr_amount_usd]),
+			    FactSubscriptionMonthly[is_trial] = FALSE(),
+			    FactSubscriptionMonthly[is_active_at_month_end] = TRUE(),
+			    REMOVEFILTERS(DimDate),
+			    FactSubscriptionMonthly[snapshot_month_key] = _PriorKey
+			)
+		formatString: $#,##0.00
+		displayFolder: 01_Revenue
+		lineageTag: b71426c6-09a9-5b46-90f2-d87ac4816704
+
+	/// KPI-003: Month-over-month MRR percentage growth.
+	measure 'MoM MRR Growth %' =
+			VAR _Curr = [MRR]
+			VAR _Prev = [Prior Month MRR]
+			RETURN
+			IF(ISBLANK(_Prev) || _Prev = 0, BLANK(), DIVIDE(_Curr - _Prev, _Prev))
+		formatString: 0.00%
+		displayFolder: 01_Revenue
+		lineageTag: 21c8c5af-cc94-5555-86c7-add17ac1926a
+
+	/// Paid MRR sliced by DimPlan tier and billing frequency.
+	measure 'Revenue by Plan' =
+			[MRR]
+		formatString: $#,##0.00
+		displayFolder: 01_Revenue
+		lineageTag: 3e94f972-b12a-5cd8-afd4-d0327d0ea764
+
+	/// Paid MRR sliced by DimCustomer country.
+	measure 'Revenue by Region' =
+			[MRR]
+		formatString: $#,##0.00
+		displayFolder: 01_Revenue
+		lineageTag: 88dba69c-cc71-5f93-9c9b-553648aa7c12
+
+	/// Paid subscriptions active at opening of period.
+	measure 'Opening Paid Subscriptions' =
+			CALCULATE(
+			    COUNTROWS(FactSubscriptionMonthly),
+			    FactSubscriptionMonthly[is_trial] = FALSE(),
+			    FactSubscriptionMonthly[opening_mrr_usd] > 0
+			)
+		formatString: #,##0
+		displayFolder: 02_Customer
+		lineageTag: 7651b2e8-aa48-5717-a403-ad9ee1e32707
+
+	/// Opening paid subscriptions cancelled during the period.
+	measure 'Churned Paid Subscriptions' =
+			CALCULATE(
+			    COUNTROWS(FactSubscriptionMonthly),
+			    FactSubscriptionMonthly[is_trial] = FALSE(),
+			    FactSubscriptionMonthly[churned_in_month_flag] = TRUE(),
+			    FactSubscriptionMonthly[opening_mrr_usd] > 0
+			)
+		formatString: #,##0
+		displayFolder: 02_Customer
+		lineageTag: 4c4c32ce-2bb1-5e4b-8a8d-6a8faf9d9b3b
+
+	/// Subscription-level churn rate (kept separate from Account Logo Churn %).
+	measure 'Subscription Churn %' =
+			VAR _OpenSubs = [Opening Paid Subscriptions]
+			RETURN
+			IF(_OpenSubs = 0 || ISBLANK(_OpenSubs), BLANK(), DIVIDE([Churned Paid Subscriptions], _OpenSubs))
+		formatString: 0.00%
+		displayFolder: 02_Customer
+		lineageTag: 747d1ae9-e3bc-594d-b5a0-ac1f81d7043d
+
+	/// DQ-004: Subscription-months flagged with simultaneous upgrade and downgrade flags.
+	measure 'DQ Simultaneous Upgrade-Downgrade Sub-Months' =
+			CALCULATE(
+			    COUNTROWS(FactSubscriptionMonthly),
+			    FactSubscriptionMonthly[dq_conflicting_movement_flag] = TRUE()
+			)
+		formatString: #,##0
+		displayFolder: 05_Data_Quality
+		lineageTag: 2e71b854-5739-544f-baf8-2e7168e41b5c
+
+	column sub_month_sk
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: afdcb1cc-3f08-596e-8dc4-a299f05d6c65
+		summarizeBy: none
+		sourceColumn: sub_month_sk
+
+	column snapshot_month_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1fbde056-2621-5192-8ff0-eafee0265c48
+		summarizeBy: none
+		sourceColumn: snapshot_month_key
+
+	column subscription_id
+		dataType: string
+		lineageTag: 3f3ec9fa-350b-5da2-b958-994c19d1ed62
+		summarizeBy: none
+		sourceColumn: subscription_id
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 004a7e0c-4b00-57b9-816e-7dc70f2a2a16
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+	column plan_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 34caa041-c931-5ca4-94fd-d03f1eba8de0
+		summarizeBy: none
+		sourceColumn: plan_sk
+
+	column channel_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a8e86fbf-96a2-5102-837f-c31a63747ee7
+		summarizeBy: none
+		sourceColumn: channel_sk
+
+	column start_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4e52a694-6916-5d16-bd72-81873aafb55b
+		summarizeBy: none
+		sourceColumn: start_date
+
+	column end_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8bd71a8d-63c4-5734-9212-f1adb47ccf3a
+		summarizeBy: none
+		sourceColumn: end_date
+
+	column seats
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 31ee106f-ab13-54c3-9ab0-b6f6b0227a66
+		summarizeBy: none
+		sourceColumn: seats
+
+	column contracted_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: 21f4585a-b058-5928-85aa-9211a1454049
+		summarizeBy: none
+		sourceColumn: contracted_mrr_usd
+
+	column mrr_amount_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: e91ad0cb-5fdc-557a-a9e1-f6e6503f9033
+		summarizeBy: none
+		sourceColumn: mrr_amount_usd
+
+	column opening_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: 8b9d088b-d9ed-5024-841e-1180a9f0680c
+		summarizeBy: none
+		sourceColumn: opening_mrr_usd
+
+	column arr_amount_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: 89e78356-561b-5969-bf93-12c4be120641
+		summarizeBy: none
+		sourceColumn: arr_amount_usd
+
+	column is_trial
+		dataType: boolean
+		lineageTag: ccb6ee57-fa9f-5f2d-b081-81a1612c884c
+		summarizeBy: none
+		sourceColumn: is_trial
+
+	column auto_renew_flag
+		dataType: boolean
+		lineageTag: dab63680-7b32-5afe-a7ec-ece145571492
+		summarizeBy: none
+		sourceColumn: auto_renew_flag
+
+	column is_active_at_month_end
+		dataType: boolean
+		lineageTag: 8ca43afe-bfe7-535f-a095-cd7b34809a5c
+		summarizeBy: none
+		sourceColumn: is_active_at_month_end
+
+	column churned_in_month_flag
+		dataType: boolean
+		lineageTag: e768b7d9-f743-542d-acb8-b416ca4902b2
+		summarizeBy: none
+		sourceColumn: churned_in_month_flag
+
+	column dq_conflicting_movement_flag
+		dataType: boolean
+		lineageTag: 743c25c6-3b41-5844-bd67-41045b88ffc1
+		summarizeBy: none
+		sourceColumn: dq_conflicting_movement_flag
+
+	partition FactSubscriptionMonthly = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PostgresServer, PostgresDatabase),
+			    Data = Source{[Schema="marts",Item="fact_subscription_monthly"]}[Data]
+			in
+			    Data

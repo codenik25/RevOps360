@@ -1,0 +1,79 @@
+table FactChurnEvent
+	lineageTag: 7a22a1d0-d40b-5136-816b-273560e39345
+
+	column churn_event_sk
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: d4fac0e1-7815-5194-9440-19f1c2c7bf0e
+		summarizeBy: none
+		sourceColumn: churn_event_sk
+
+	column churn_event_id
+		dataType: string
+		lineageTag: 76d16b68-f957-5c9b-8d44-95605aaece5d
+		summarizeBy: none
+		sourceColumn: churn_event_id
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 004a7e0c-4b00-57b9-816e-7dc70f2a2a16
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+	column churn_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 398661d2-afd5-5875-a8b8-73ef056fbfb7
+		summarizeBy: none
+		sourceColumn: churn_date_key
+
+	column reason_code
+		dataType: string
+		lineageTag: fa28dcf9-0622-5809-b1b0-58f07c1d0693
+		summarizeBy: none
+		sourceColumn: reason_code
+
+	column refund_amount_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: dbe06f77-c82f-5e15-a773-46df5754215a
+		summarizeBy: none
+		sourceColumn: refund_amount_usd
+
+	column preceding_upgrade_flag
+		dataType: boolean
+		lineageTag: fc5246bf-ee3d-5d67-88fd-10a8757b0598
+		summarizeBy: none
+		sourceColumn: preceding_upgrade_flag
+
+	column preceding_downgrade_flag
+		dataType: boolean
+		lineageTag: 68af1fcd-ccf6-5d48-8371-1f8574d9d453
+		summarizeBy: none
+		sourceColumn: preceding_downgrade_flag
+
+	column is_reactivation
+		dataType: boolean
+		lineageTag: 7f6998f3-fc28-591b-8a54-a0759f601e3c
+		summarizeBy: none
+		sourceColumn: is_reactivation
+
+	column feedback_text
+		dataType: string
+		lineageTag: bad336ae-072b-5956-9768-0d8dcde20aa9
+		summarizeBy: none
+		sourceColumn: feedback_text
+
+	partition FactChurnEvent = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PostgresServer, PostgresDatabase),
+			    Data = Source{[Schema="marts",Item="fact_churn_event"]}[Data]
+			in
+			    Data

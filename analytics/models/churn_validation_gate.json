@@ -1,0 +1,54 @@
+{
+  "gate_decision": "REJECT_SUPERVISED_CLASSIFIER",
+  "supervised_model_feasible": false,
+  "fallback_strategy": "Explainable Heuristic Customer Risk Index (0-100, uncalibrated triage score)",
+  "diagnostics": {
+    "total_accounts": 500,
+    "ending_churned_accounts_2024_12": 0,
+    "mid_period_temporary_logo_churns": 2,
+    "dq003_conflicting_accounts": 400,
+    "dq003_conflict_pct": 80.0,
+    "total_subscriptions": 5000,
+    "churned_paid_subscriptions": 408,
+    "total_tickets": 2000,
+    "tickets_before_signup": 1077,
+    "tickets_before_signup_pct": 53.85,
+    "total_usage_events": 25000,
+    "usage_outside_sub_window": 19432,
+    "usage_outside_sub_window_pct": 77.73,
+    "usage_before_signup": 13198,
+    "usage_before_signup_pct": 52.79
+  },
+  "rejection_reasons": [
+    "Zero permanent account churns at 2024-12 (0/500); only 2 temporary mid-period drops occurred and both reactivated.",
+    "Severe cross-table label conflict (DQ-003): 400/500 (80.0%) accounts disagree across accounts.churn_flag, subscriptions.churn_flag, and churn_events.",
+    "Non-causal support timestamps: 1077/2000 (53.85%) tickets occur BEFORE account signup_date.",
+    "Non-causal telemetry timestamps (DQ-002): 13198/25000 (52.79%) usage rows precede signup_date and 19432/25000 (77.73%) fall outside subscription active windows.",
+    "Missing foreign keys: fact_churn_event and fact_support_ticket lack subscription_id, preventing deterministic subscription-level causal feature windows."
+  ],
+  "heuristic_risk_summary": {
+    "accounts_scored": 500,
+    "mean_risk_score": 29.79,
+    "median_risk_score": 29.07,
+    "tier_breakdown": [
+      {
+        "risk_tier": "High",
+        "account_count": 34,
+        "total_mrr_at_exposure_usd": 511184.0,
+        "avg_risk_score": 45.46
+      },
+      {
+        "risk_tier": "Low",
+        "account_count": 278,
+        "total_mrr_at_exposure_usd": 5882300.0,
+        "avg_risk_score": 24.18
+      },
+      {
+        "risk_tier": "Medium",
+        "account_count": 188,
+        "total_mrr_at_exposure_usd": 3766124.0,
+        "avg_risk_score": 35.27
+      }
+    ]
+  }
+}

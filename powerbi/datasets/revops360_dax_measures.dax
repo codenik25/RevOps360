@@ -1,0 +1,320 @@
+// ============================================================================
+// RevOps360 Governed DAX Measures Library
+// Aligned with docs/business-analysis/KPI_DICTIONARY.md
+// Rules:
+//   * Excludes trial subscriptions (is_trial = FALSE) from MRR / ARR.
+//   * Separates Account Logo Churn from Subscription Churn.
+//   * Uses latest month-end snapshot for semi-additive MRR/ARR/Paying Accounts.
+//   * Never invents CAC, Campaign ROI, Sales Conversion, or Invoiced Revenue.
+//   * Gross Revenue CLV explicitly reflects 100% Gross Margin assumption (TBD).
+// ============================================================================
+
+// ----------------------------
+// Folder: 01_Revenue
+// ----------------------------
+
+MRR =
+VAR _MaxSelectedKey = MAX(DimDate[date_key])
+VAR _EffectiveSnapshotKey =
+    CALCULATE(
+        MAX(FactSubscriptionMonthly[snapshot_month_key]),
+        REMOVEFILTERS(DimPlan),
+        REMOVEFILTERS(DimCustomer),
+        REMOVEFILTERS(DimChannel),
+        DimDate[date_key] <= _MaxSelectedKey
+    )
+RETURN
+CALCULATE(
+    SUM(FactSubscriptionMonthly[mrr_amount_usd]),
+    FactSubscriptionMonthly[is_trial] = FALSE(),
+    FactSubscriptionMonthly[is_active_at_month_end] = TRUE(),
+    FactSubscriptionMonthly[snapshot_month_key] = _EffectiveSnapshotKey
+)
+
+ARR =
+[MRR] * 12
+
+Prior Month MRR =
+VAR _MaxSelectedKey = MAX(DimDate[date_key])
+VAR _EffectiveDate =
+    CALCULATE(
+        MAX(DimDate[month_end_date]),
+        FILTER(
+            ALL(DimDate),
+            DimDate[date_key] = CALCULATE(
+                MAX(FactSubscriptionMonthly[snapshot_month_key]),
+                REMOVEFILTERS(DimPlan),
+                REMOVEFILTERS(DimCustomer),
+                REMOVEFILTERS(DimChannel),
+                DimDate[date_key] <= _MaxSelectedKey
+            )
+        )
+    )
+VAR _PriorMonthEnd = EOMONTH(_EffectiveDate, -1)
+VAR _PriorKey = YEAR(_PriorMonthEnd) * 10000 + MONTH(_PriorMonthEnd) * 100 + DAY(_PriorMonthEnd)
+RETURN
+CALCULATE(
+    SUM(FactSubscriptionMonthly[mrr_amount_usd]),
+    FactSubscriptionMonthly[is_trial] = FALSE(),
+    FactSubscriptionMonthly[is_active_at_month_end] = TRUE(),
+    REMOVEFILTERS(DimDate),
+    FactSubscriptionMonthly[snapshot_month_key] = _PriorKey
+)
+
+MoM MRR Growth % =
+VAR _Curr = [MRR]
+VAR _Prev = [Prior Month MRR]
+RETURN
+IF(
+    ISBLANK(_Prev) || _Prev = 0,
+    BLANK(),
+    DIVIDE(_Curr - _Prev, _Prev)
+)
+
+New MRR =
+SUM(VwAccountMonthlyMRR[new_mrr_usd])
+
+Expansion MRR =
+SUM(VwAccountMonthlyMRR[expansion_mrr_usd])
+
+Reactivated MRR =
+SUM(VwAccountMonthlyMRR[reactivated_mrr_usd])
+
+Contraction MRR =
+SUM(VwAccountMonthlyMRR[contraction_mrr_usd])
+
+Churned MRR =
+SUM(VwAccountMonthlyMRR[account_churned_mrr_usd])
+
+Cancelled Subscription MRR =
+SUM(VwAccountMonthlyMRR[cancelled_sub_mrr_usd])
+
+Net New MRR =
+[New MRR] + [Expansion MRR] + [Reactivated MRR] - [Contraction MRR] - [Churned MRR]
+
+ARPC =
+DIVIDE([MRR], [Active Paying Customers])
+
+Revenue by Plan =
+[MRR]
+
+Revenue by Region =
+[MRR]
+
+// ----------------------------
+// Folder: 02_Customer
+// ----------------------------
+
+Active Paying Customers =
+VAR _MaxSelectedKey = MAX(DimDate[date_key])
+VAR _EffectiveSnapshotKey =
+    CALCULATE(
+        MAX(VwAccountMonthlyMRR[snapshot_month_key]),
+        REMOVEFILTERS(DimCustomer),
+        REMOVEFILTERS(DimChannel),
+        DimDate[date_key] <= _MaxSelectedKey
+    )
+RETURN
+CALCULATE(
+    DISTINCTCOUNT(VwAccountMonthlyMRR[customer_sk]),
+    VwAccountMonthlyMRR[is_ending_paying_account] = TRUE(),
+    VwAccountMonthlyMRR[snapshot_month_key] = _EffectiveSnapshotKey
+)
+
+New Customers =
+CALCULATE(
+    DISTINCTCOUNT(VwAccountMonthlyMRR[customer_sk]),
+    VwAccountMonthlyMRR[is_new_paying_account] = TRUE()
+)
+
+Customer Acquisition Trend =
+CALCULATE(
+    COUNTROWS(DimCustomer),
+    USERELATIONSHIP(DimCustomer[signup_month_key], DimDate[date_key])
+)
+
+Opening Paying Customers =
+CALCULATE(
+    COUNTROWS(VwAccountMonthlyMRR),
+    VwAccountMonthlyMRR[is_opening_paying_account] = TRUE()
+)
+
+Account Logo Churned Customers =
+CALCULATE(
+    COUNTROWS(VwAccountMonthlyMRR),
+    VwAccountMonthlyMRR[is_account_logo_churn] = TRUE()
+)
+
+Retained Opening Customers =
+CALCULATE(
+    COUNTROWS(VwAccountMonthlyMRR),
+    VwAccountMonthlyMRR[is_retained_opening_account] = TRUE()
+)
+
+Account Logo Churn % =
+VAR _Open = [Opening Paying Customers]
+RETURN
+IF(_Open = 0 || ISBLANK(_Open), BLANK(), DIVIDE([Account Logo Churned Customers], _Open))
+
+Customer Retention % =
+VAR _Open = [Opening Paying Customers]
+RETURN
+IF(_Open = 0 || ISBLANK(_Open), BLANK(), DIVIDE([Retained Opening Customers], _Open))
+
+Opening Paid Subscriptions =
+CALCULATE(
+    COUNTROWS(FactSubscriptionMonthly),
+    FactSubscriptionMonthly[is_trial] = FALSE(),
+    FactSubscriptionMonthly[opening_mrr_usd] > 0
+)
+
+Churned Paid Subscriptions =
+CALCULATE(
+    COUNTROWS(FactSubscriptionMonthly),
+    FactSubscriptionMonthly[is_trial] = FALSE(),
+    FactSubscriptionMonthly[churned_in_month_flag] = TRUE(),
+    FactSubscriptionMonthly[opening_mrr_usd] > 0
+)
+
+Subscription Churn % =
+VAR _OpenSubs = [Opening Paid Subscriptions]
+RETURN
+IF(_OpenSubs = 0 || ISBLANK(_OpenSubs), BLANK(), DIVIDE([Churned Paid Subscriptions], _OpenSubs))
+
+Gross Revenue CLV =
+// Explicit Disclaimer: Gross Margin % is TBD (defaults to 100%). Returns BLANK when logo churn is 0%.
+VAR _Arpc = [ARPC]
+VAR _LogoChurn = [Account Logo Churn %]
+RETURN
+IF(ISBLANK(_LogoChurn) || _LogoChurn = 0, BLANK(), DIVIDE(_Arpc, _LogoChurn))
+
+Gross Revenue CLV (Segment Table) =
+// Reads governed segment CLV from marts.vw_customer_lifetime_value (Overall / Industry / Country / Channel / Plan)
+SELECTEDVALUE(VwCustomerLifetimeValue[gross_revenue_clv_logo_usd])
+
+Sub-Churn Implied Gross Revenue CLV =
+SELECTEDVALUE(VwCustomerLifetimeValue[sub_churn_implied_clv_usd])
+
+// ----------------------------
+// Folder: 03_Retention
+// ----------------------------
+
+Opening Cohort MRR =
+CALCULATE(
+    SUM(VwAccountMonthlyMRR[opening_mrr_usd]),
+    VwAccountMonthlyMRR[is_opening_paying_account] = TRUE()
+)
+
+NRR % =
+VAR _OpenMRR = [Opening Cohort MRR]
+RETURN
+IF(
+    _OpenMRR = 0 || ISBLANK(_OpenMRR),
+    BLANK(),
+    DIVIDE(_OpenMRR + [Expansion MRR] - [Contraction MRR] - [Churned MRR], _OpenMRR)
+)
+
+GRR % =
+VAR _OpenMRR = [Opening Cohort MRR]
+RETURN
+IF(
+    _OpenMRR = 0 || ISBLANK(_OpenMRR),
+    BLANK(),
+    DIVIDE(_OpenMRR - [Contraction MRR] - [Churned MRR], _OpenMRR)
+)
+
+Cohort Retention % =
+AVERAGE(VwCohortRetentionMatrix[logo_retention_pct]) / 100
+
+Cohort Net Dollar Retention % =
+AVERAGE(VwCohortRetentionMatrix[cohort_nrr_pct]) / 100
+
+// ----------------------------
+// Folder: 04_Operations
+// ----------------------------
+
+Support Ticket Volume =
+COUNTROWS(FactSupportTicket)
+
+Escalated Tickets =
+CALCULATE(
+    COUNTROWS(FactSupportTicket),
+    FactSupportTicket[escalation_flag] = TRUE()
+)
+
+Support Escalation Rate % =
+DIVIDE([Escalated Tickets], [Support Ticket Volume])
+
+Average Resolution Time =
+AVERAGE(FactSupportTicket[resolution_time_hours])
+
+Average First Response Time (Minutes) =
+AVERAGE(FactSupportTicket[first_response_time_minutes])
+
+Average Satisfaction Score =
+// DQ-005: Preserves NULLs; observed ratings span 3-5 only (~58.75% rated coverage)
+AVERAGE(FactSupportTicket[satisfaction_score])
+
+CSAT Response Coverage % =
+DIVIDE(
+    COUNT(FactSupportTicket[satisfaction_score]),
+    [Support Ticket Volume]
+)
+
+Feature Usage Volume =
+SUM(FactFeatureUsageDaily[usage_count])
+
+Feature Usage Hours =
+DIVIDE(SUM(FactFeatureUsageDaily[usage_duration_secs]), 3600)
+
+Feature Error Rate per 100 Uses =
+DIVIDE(SUM(FactFeatureUsageDaily[error_count]) * 100, [Feature Usage Volume])
+
+Churn Events Logged =
+COUNTROWS(FactChurnEvent)
+
+Total Refunds (USD) =
+SUM(FactChurnEvent[refund_amount_usd])
+
+// ----------------------------
+// Folder: 05_Data_Quality
+// ----------------------------
+
+DQ Conflicting Churn Accounts =
+CALCULATE(
+    COUNTROWS(DimCustomer),
+    DimCustomer[dq_churn_indicator_conflict_flag] = TRUE()
+)
+
+DQ Out-of-Window Usage Events =
+CALCULATE(
+    COUNTROWS(FactFeatureUsageDaily),
+    FactFeatureUsageDaily[is_within_sub_window] = FALSE()
+)
+
+DQ Duplicate Usage ID Rows =
+CALCULATE(
+    COUNTROWS(FactFeatureUsageDaily),
+    FactFeatureUsageDaily[dq_duplicate_usage_id_flag] = TRUE()
+)
+
+DQ Null CSAT Tickets =
+CALCULATE(
+    COUNTROWS(FactSupportTicket),
+    ISBLANK(FactSupportTicket[satisfaction_score])
+)
+
+DQ Tickets Before Account Signup =
+CALCULATE(
+    COUNTROWS(FactSupportTicket),
+    FILTER(
+        FactSupportTicket,
+        FactSupportTicket[submitted_at] < RELATED(DimCustomer[signup_date])
+    )
+)
+
+DQ Simultaneous Upgrade-Downgrade Sub-Months =
+CALCULATE(
+    COUNTROWS(FactSubscriptionMonthly),
+    FactSubscriptionMonthly[dq_conflicting_movement_flag] = TRUE()
+)

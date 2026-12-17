@@ -1,0 +1,331 @@
+table VwAccountMonthlyMRR
+	lineageTag: 09040fc7-8001-5bf3-b1fb-91a9ff54ba1c
+
+	/// First-month MRR from brand-new paying accounts.
+	measure 'New MRR' =
+			SUM(VwAccountMonthlyMRR[new_mrr_usd])
+		formatString: $#,##0.00
+		displayFolder: 01_Revenue
+		lineageTag: b9245a51-cf97-51ef-ad6f-29c38ed6814b
+
+	/// KPI-015: Incremental MRR from existing paying accounts.
+	measure 'Expansion MRR' =
+			SUM(VwAccountMonthlyMRR[expansion_mrr_usd])
+		formatString: $#,##0.00
+		displayFolder: 01_Revenue
+		lineageTag: df4243f2-311b-51ab-a6d9-f45fb52b9755
+
+	/// MRR from accounts returning to paid status after dropping to zero.
+	measure 'Reactivated MRR' =
+			SUM(VwAccountMonthlyMRR[reactivated_mrr_usd])
+		formatString: $#,##0.00
+		displayFolder: 01_Revenue
+		lineageTag: 26dfcbfb-27a4-5a4e-8475-f7e66a2f91de
+
+	/// MRR reduction on retained paying accounts (includes partial sub cancellations).
+	measure 'Contraction MRR' =
+			SUM(VwAccountMonthlyMRR[contraction_mrr_usd])
+		formatString: $#,##0.00
+		displayFolder: 01_Revenue
+		lineageTag: bfad3f80-3230-5f89-be98-dbe9fa197689
+
+	/// Opening MRR lost from accounts dropping to zero active paid subscriptions.
+	measure 'Churned MRR' =
+			SUM(VwAccountMonthlyMRR[account_churned_mrr_usd])
+		formatString: $#,##0.00
+		displayFolder: 01_Revenue
+		lineageTag: 3747e703-f811-5ec4-a966-bbc58d2d72ca
+
+	/// Net MRR change reconciled to New + Expansion + Reactivated - Contraction - Churned.
+	measure 'Net New MRR' =
+			[New MRR] + [Expansion MRR] + [Reactivated MRR] - [Contraction MRR] - [Churned MRR]
+		formatString: $#,##0.00
+		displayFolder: 01_Revenue
+		lineageTag: 59afcfb6-5eec-58e4-983f-6d2cb9363788
+
+	/// Paying accounts holding >=1 active non-trial subscription at snapshot month-end.
+	measure 'Active Paying Customers' =
+			VAR _MaxSelectedKey = MAX(DimDate[date_key])
+			VAR _EffectiveSnapshotKey =
+			    CALCULATE(
+			        MAX(VwAccountMonthlyMRR[snapshot_month_key]),
+			        REMOVEFILTERS(DimCustomer),
+			        REMOVEFILTERS(DimChannel),
+			        DimDate[date_key] <= _MaxSelectedKey
+			    )
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT(VwAccountMonthlyMRR[customer_sk]),
+			    VwAccountMonthlyMRR[is_ending_paying_account] = TRUE(),
+			    VwAccountMonthlyMRR[snapshot_month_key] = _EffectiveSnapshotKey
+			)
+		formatString: #,##0
+		displayFolder: 02_Customer
+		lineageTag: 710fc32a-4aad-5045-97ba-72169627f298
+
+	/// KPI-008: Average Revenue Per Active Paying Customer.
+	measure ARPC =
+			DIVIDE([MRR], [Active Paying Customers])
+		formatString: $#,##0.00
+		displayFolder: 01_Revenue
+		lineageTag: 617f9727-a136-5737-99eb-7c69a6dda0e9
+
+	/// Accounts entering paid status for the first time.
+	measure 'New Customers' =
+			CALCULATE(
+			    DISTINCTCOUNT(VwAccountMonthlyMRR[customer_sk]),
+			    VwAccountMonthlyMRR[is_new_paying_account] = TRUE()
+			)
+		formatString: #,##0
+		displayFolder: 02_Customer
+		lineageTag: bf76fd80-2ab3-5bd6-9b17-92720e781b49
+
+	/// Opening base of paying accounts at start of month.
+	measure 'Opening Paying Customers' =
+			CALCULATE(
+			    COUNTROWS(VwAccountMonthlyMRR),
+			    VwAccountMonthlyMRR[is_opening_paying_account] = TRUE()
+			)
+		formatString: #,##0
+		displayFolder: 02_Customer
+		lineageTag: 80e57103-9741-5adc-bfb4-8b9098965382
+
+	/// Opening paying accounts dropping to zero active paid subscriptions.
+	measure 'Account Logo Churned Customers' =
+			CALCULATE(
+			    COUNTROWS(VwAccountMonthlyMRR),
+			    VwAccountMonthlyMRR[is_account_logo_churn] = TRUE()
+			)
+		formatString: #,##0
+		displayFolder: 02_Customer
+		lineageTag: 255d1d05-9783-5990-a5f2-fa354a4b91cb
+
+	/// Opening paying accounts remaining active at month-end.
+	measure 'Retained Opening Customers' =
+			CALCULATE(
+			    COUNTROWS(VwAccountMonthlyMRR),
+			    VwAccountMonthlyMRR[is_retained_opening_account] = TRUE()
+			)
+		formatString: #,##0
+		displayFolder: 02_Customer
+		lineageTag: 6224937e-dd46-5cf5-abc0-65a10740977b
+
+	/// KPI-004: Opening-base customer logo churn rate.
+	measure 'Account Logo Churn %' =
+			VAR _Open = [Opening Paying Customers]
+			RETURN
+			IF(_Open = 0 || ISBLANK(_Open), BLANK(), DIVIDE([Account Logo Churned Customers], _Open))
+		formatString: 0.00%
+		displayFolder: 02_Customer
+		lineageTag: c052bb70-845c-58e3-9d73-6f1b32c14e94
+
+	/// KPI-005: Opening-base customer retention rate (1 - Account Logo Churn %).
+	measure 'Customer Retention %' =
+			VAR _Open = [Opening Paying Customers]
+			RETURN
+			IF(_Open = 0 || ISBLANK(_Open), BLANK(), DIVIDE([Retained Opening Customers], _Open))
+		formatString: 0.00%
+		displayFolder: 02_Customer
+		lineageTag: 2a6b9bb9-55d8-527d-a790-7416bd45298f
+
+	/// Opening MRR of the t-1 paying cohort.
+	measure 'Opening Cohort MRR' =
+			CALCULATE(
+			    SUM(VwAccountMonthlyMRR[opening_mrr_usd]),
+			    VwAccountMonthlyMRR[is_opening_paying_account] = TRUE()
+			)
+		formatString: $#,##0.00
+		displayFolder: 03_Retention
+		lineageTag: 9e691158-4200-50ef-81d2-85c1ebbb25cf
+
+	/// KPI-009: Net Revenue Retention evaluated strictly on opening paying cohort.
+	measure 'NRR %' =
+			VAR _OpenMRR = [Opening Cohort MRR]
+			RETURN
+			IF(_OpenMRR = 0 || ISBLANK(_OpenMRR), BLANK(), DIVIDE(_OpenMRR + [Expansion MRR] - [Contraction MRR] - [Churned MRR], _OpenMRR))
+		formatString: 0.00%
+		displayFolder: 03_Retention
+		lineageTag: 942111e4-0446-5c28-9e79-2f98d639b489
+
+	/// KPI-010: Gross Revenue Retention evaluated strictly on opening paying cohort (<=100%).
+	measure 'GRR %' =
+			VAR _OpenMRR = [Opening Cohort MRR]
+			RETURN
+			IF(_OpenMRR = 0 || ISBLANK(_OpenMRR), BLANK(), DIVIDE(_OpenMRR - [Contraction MRR] - [Churned MRR], _OpenMRR))
+		formatString: 0.00%
+		displayFolder: 03_Retention
+		lineageTag: 7ac9ed93-73c0-5fdd-b75d-bb4538ba0d15
+
+	/// KPI-007: Dynamic Gross Revenue CLV (100% margin assumption; not profit-based CLV).
+	measure 'Gross Revenue CLV' =
+			// Gross Margin % is TBD (100% Gross Revenue CLV). Returns BLANK if logo churn = 0%.
+			VAR _Arpc = [ARPC]
+			VAR _LogoChurn = [Account Logo Churn %]
+			RETURN
+			IF(ISBLANK(_LogoChurn) || _LogoChurn = 0, BLANK(), DIVIDE(_Arpc, _LogoChurn))
+		formatString: $#,##0.00
+		displayFolder: 02_Customer
+		lineageTag: 385e31fe-ccc9-5539-aa14-8e3a2c34f3b3
+
+	column snapshot_month_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1fbde056-2621-5192-8ff0-eafee0265c48
+		summarizeBy: none
+		sourceColumn: snapshot_month_key
+
+	column snapshot_month_end
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7fb13aaa-d5b3-5ee0-8562-c54bdc6d5b40
+		summarizeBy: none
+		sourceColumn: snapshot_month_end
+
+	column year_month
+		dataType: string
+		lineageTag: 02c40467-592a-510b-aa2d-9e66dd7e167e
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 004a7e0c-4b00-57b9-816e-7dc70f2a2a16
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+	column account_id
+		dataType: string
+		lineageTag: 171bbcbe-f179-57a9-9f48-99554f911838
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column opening_paid_subs_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f8e0e0f4-308d-5048-8905-4ea668388516
+		summarizeBy: none
+		sourceColumn: opening_paid_subs_count
+
+	column ending_paid_subs_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ab06122-e397-5068-b013-73a51b3f6b02
+		summarizeBy: none
+		sourceColumn: ending_paid_subs_count
+
+	column cancelled_paid_subs_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 84c045ec-24a3-5cb3-bef4-600500678033
+		summarizeBy: none
+		sourceColumn: cancelled_paid_subs_count
+
+	column opening_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: 8b9d088b-d9ed-5024-841e-1180a9f0680c
+		summarizeBy: none
+		sourceColumn: opening_mrr_usd
+
+	column ending_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: ecbba762-0fc4-5f0b-9b09-13a452734f32
+		summarizeBy: none
+		sourceColumn: ending_mrr_usd
+
+	column cancelled_sub_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: 2dc165e5-e0d8-5e29-9da8-e1224178b17b
+		summarizeBy: none
+		sourceColumn: cancelled_sub_mrr_usd
+
+	column is_opening_paying_account
+		dataType: boolean
+		lineageTag: 59098027-ef40-561c-ae45-c3242780f864
+		summarizeBy: none
+		sourceColumn: is_opening_paying_account
+
+	column is_ending_paying_account
+		dataType: boolean
+		lineageTag: 12551857-870b-55f0-994e-100276d2df70
+		summarizeBy: none
+		sourceColumn: is_ending_paying_account
+
+	column is_retained_opening_account
+		dataType: boolean
+		lineageTag: 2c6da495-b473-5c8a-bc6d-968240a07a67
+		summarizeBy: none
+		sourceColumn: is_retained_opening_account
+
+	column is_account_logo_churn
+		dataType: boolean
+		lineageTag: dc64ddfc-6595-5dc1-a113-4591923acca2
+		summarizeBy: none
+		sourceColumn: is_account_logo_churn
+
+	column is_new_paying_account
+		dataType: boolean
+		lineageTag: 2c8315ef-c0d9-5879-994d-a2b90a476cdc
+		summarizeBy: none
+		sourceColumn: is_new_paying_account
+
+	column is_reactivated_paying_account
+		dataType: boolean
+		lineageTag: 8838218f-b2ad-587b-b122-60535399f9eb
+		summarizeBy: none
+		sourceColumn: is_reactivated_paying_account
+
+	column new_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: c93653e7-bc4a-5109-9dfe-5fba5a0bc0bc
+		summarizeBy: none
+		sourceColumn: new_mrr_usd
+
+	column reactivated_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: cd9b9e7c-519e-5f90-8081-7179c11c1a2d
+		summarizeBy: none
+		sourceColumn: reactivated_mrr_usd
+
+	column expansion_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: a3efa257-b41e-5c5f-ad58-10578f6c6c20
+		summarizeBy: none
+		sourceColumn: expansion_mrr_usd
+
+	column contraction_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: 007366cd-af19-5cfe-b5d9-70bdcd0690b9
+		summarizeBy: none
+		sourceColumn: contraction_mrr_usd
+
+	column account_churned_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: 73b5b886-6ba0-5b1c-b442-d4147241547b
+		summarizeBy: none
+		sourceColumn: account_churned_mrr_usd
+
+	column account_month_movement_type
+		dataType: string
+		lineageTag: e371448e-3b7b-5459-931c-082444890b2f
+		summarizeBy: none
+		sourceColumn: account_month_movement_type
+
+	partition VwAccountMonthlyMRR = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PostgresServer, PostgresDatabase),
+			    Data = Source{[Schema="marts",Item="vw_account_monthly_mrr"]}[Data]
+			in
+			    Data

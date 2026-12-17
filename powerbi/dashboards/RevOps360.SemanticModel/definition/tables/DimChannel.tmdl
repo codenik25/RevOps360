@@ -1,0 +1,37 @@
+table DimChannel
+	lineageTag: 8ab24d07-eb3e-5ac1-9b4a-f4c679ae5e11
+
+	column channel_sk
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: a8e86fbf-96a2-5102-837f-c31a63747ee7
+		summarizeBy: none
+		sourceColumn: channel_sk
+
+	column channel_code
+		dataType: string
+		lineageTag: 77187b68-8310-543e-acdf-c21d7fb23bc5
+		summarizeBy: none
+		sourceColumn: channel_code
+
+	column channel_group
+		dataType: string
+		lineageTag: 020dec99-0a76-5592-87ed-750e9998c123
+		summarizeBy: none
+		sourceColumn: channel_group
+
+	column is_paid_channel
+		dataType: boolean
+		lineageTag: 833e0c54-2a11-5a11-9c70-3a488cb6deae
+		summarizeBy: none
+		sourceColumn: is_paid_channel
+
+	partition DimChannel = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PostgresServer, PostgresDatabase),
+			    Data = Source{[Schema="marts",Item="dim_channel"]}[Data]
+			in
+			    Data

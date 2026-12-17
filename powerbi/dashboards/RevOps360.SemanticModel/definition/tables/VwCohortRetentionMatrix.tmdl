@@ -1,0 +1,86 @@
+table VwCohortRetentionMatrix
+	lineageTag: 6e9826b8-1cfd-5827-9508-1cd6547bad01
+
+	/// Cohort paying logo retention % from marts.vw_cohort_retention_matrix.
+	measure 'Cohort Retention %' =
+			AVERAGE(VwCohortRetentionMatrix[logo_retention_pct]) / 100
+		formatString: 0.00%
+		displayFolder: 03_Retention
+		lineageTag: 58a3288c-06b7-5b38-a024-46e6f95324c5
+
+	/// Cohort net dollar retention % from marts.vw_cohort_retention_matrix.
+	measure 'Cohort Net Dollar Retention %' =
+			AVERAGE(VwCohortRetentionMatrix[cohort_nrr_pct]) / 100
+		formatString: 0.00%
+		displayFolder: 03_Retention
+		lineageTag: 59e4e43d-042c-536e-af22-b54271814181
+
+	column cohort_year_month
+		dataType: string
+		lineageTag: 336b9e08-396d-541e-bf8c-833e617e9499
+		summarizeBy: none
+		sourceColumn: cohort_year_month
+
+	column months_since_first_paid
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c1ec525-ced8-5c8f-8e15-e23188b0b536
+		summarizeBy: none
+		sourceColumn: months_since_first_paid
+
+	column activity_year_month
+		dataType: string
+		lineageTag: 0bf54d0b-f50d-598a-8bb8-ca5718b72f02
+		summarizeBy: none
+		sourceColumn: activity_year_month
+
+	column cohort_paying_accounts
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c9230339-8476-52a1-a5b2-137324fe9f43
+		summarizeBy: none
+		sourceColumn: cohort_paying_accounts
+
+	column retained_paying_accounts
+		dataType: int64
+		formatString: #,##0
+		lineageTag: cbce3d38-4bc9-5222-8d17-fd4acb5f688c
+		summarizeBy: none
+		sourceColumn: retained_paying_accounts
+
+	column logo_retention_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9df78702-cb22-5ab8-9b78-db12e53c4a23
+		summarizeBy: none
+		sourceColumn: logo_retention_pct
+
+	column cohort_initial_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: 97608676-2371-5a86-ad8c-00552bb9e8ea
+		summarizeBy: none
+		sourceColumn: cohort_initial_mrr_usd
+
+	column cohort_mrr_usd
+		dataType: decimal
+		formatString: $#,##0.00
+		lineageTag: 0c0267c8-92e7-52aa-8a87-c998523a27ff
+		summarizeBy: none
+		sourceColumn: cohort_mrr_usd
+
+	column cohort_nrr_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: d353b38c-78af-5739-8ea3-4ec6e049cbd8
+		summarizeBy: none
+		sourceColumn: cohort_nrr_pct
+
+	partition VwCohortRetentionMatrix = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(PostgresServer, PostgresDatabase),
+			    Data = Source{[Schema="marts",Item="vw_cohort_retention_matrix"]}[Data]
+			in
+			    Data

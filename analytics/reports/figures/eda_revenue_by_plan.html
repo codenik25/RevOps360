@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-3541e137f92406fae8df9c1653535fe2"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "billing_frequency", "type": "nominal"}, "tooltip": [{"field": "plan_tier", "type": "nominal"}, {"field": "billing_frequency", "type": "nominal"}, {"field": "active_paid_subscriptions", "type": "quantitative"}, {"field": "mrr_usd", "type": "quantitative"}, {"field": "mrr_share_pct", "type": "quantitative"}], "x": {"field": "plan_tier", "sort": ["Enterprise", "Pro", "Basic"], "title": "Plan Tier", "type": "nominal"}, "y": {"field": "mrr_usd", "title": "Dec 2024 MRR (USD)", "type": "quantitative"}}, "height": 300, "title": "December 2024 MRR by Plan Tier & Billing Frequency", "width": 500, "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json", "datasets": {"data-3541e137f92406fae8df9c1653535fe2": [{"plan_tier": "Basic", "billing_frequency": "annual", "active_paid_subscriptions": 600, "mrr_usd": 336338.0, "mrr_share_pct": 3.31}, {"plan_tier": "Basic", "billing_frequency": "monthly", "active_paid_subscriptions": 628, "mrr_usd": 351576.0, "mrr_share_pct": 3.46}, {"plan_tier": "Pro", "billing_frequency": "annual", "active_paid_subscriptions": 628, "mrr_usd": 918946.0, "mrr_share_pct": 9.05}, {"plan_tier": "Pro", "billing_frequency": "monthly", "active_paid_subscriptions": 654, "mrr_usd": 1005872.0, "mrr_share_pct": 9.9}, {"plan_tier": "Enterprise", "billing_frequency": "annual", "active_paid_subscriptions": 643, "mrr_usd": 3792741.0, "mrr_share_pct": 37.33}, {"plan_tier": "Enterprise", "billing_frequency": "monthly", "active_paid_subscriptions": 661, "mrr_usd": 3754135.0, "mrr_share_pct": 36.95}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

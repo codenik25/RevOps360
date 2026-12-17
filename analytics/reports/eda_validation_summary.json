@@ -1,0 +1,40 @@
+{
+  "data_classification": "SYNTHETIC (RavenStack SaaS Dataset, MIT License)",
+  "pre_analysis_validation": {
+    "months_observed": 24,
+    "max_waterfall_reconciliation_diff_usd": 0.0,
+    "dec_2024_mrr_usd": 10159608.0,
+    "dec_2024_arr_usd": 121915296.0,
+    "dec_2024_mom_growth_pct": 20.08,
+    "dec_2024_active_paying_accounts": 500,
+    "dec_2024_active_paid_subscriptions": 3814,
+    "dec_2024_started_paid_subs": 807,
+    "dec_2024_started_paid_mrr_usd": 2273427.0,
+    "avg_total_paid_subs_per_account": 8.44,
+    "avg_open_paid_subs_per_account": 7.63
+  },
+  "eda_highlights": {
+    "accounts_total": 500,
+    "current_mrr_mean_per_account": 20319.22,
+    "current_mrr_median_per_account": 16654.0,
+    "current_mrr_p90_per_account": 37959.8,
+    "paid_subs_total": 4222,
+    "trial_subs_total": 778,
+    "churned_paid_subs": 408,
+    "churn_events_total": 600,
+    "total_refunds_usd": 8652.25,
+    "support_tickets_total": 2000,
+    "support_csat_rated_total": 1175,
+    "usage_events_total": 25000,
+    "usage_in_window_events": 5568,
+    "usage_out_of_window_events": 19432
+  },
+  "charts_generated": [
+    "eda_cohort_nrr_heatmap.html",
+    "eda_mrr_movements.html",
+    "eda_mrr_trend.html",
+    "eda_paid_sub_starts_surge.html",
+    "eda_revenue_by_plan.html",
+    "eda_revenue_by_region.html"
+  ]
+}
